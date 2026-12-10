@@ -1,0 +1,236 @@
+{
+  "title": "Three-class entrance scheduling and internal BRS ablations",
+  "status": "1000 recorded queries; single-branch configurations have no prefixes or recursion.",
+  "scope": {
+    "tasks": "Cases #1-#100 only",
+    "external_planners": false,
+    "measured_vehicle_experiments": "reserved separately for author-supplied measurements",
+    "preserve_recorded_results": true,
+    "claim_policy": "Conclusions follow measured results; no configuration is presumed superior."
+  },
+  "common_conditions": {
+    "parameter_file": "benchmark/parameters.json",
+    "whole_query_seconds": 10,
+    "return_reserve_seconds": 0.2,
+    "evaluation_cost": "J = predicted_execution_seconds + stop_penalty * additional_internal_stops",
+    "stop_penalty_seconds": 10,
+    "terminal_approach": "unchanged prescribed reverse straight and exact endpoint tolerances",
+    "execution": "same optimized native C++ build, one thread, sequential queries, rotated configuration order",
+    "geometry_and_validation": "same vehicle, maps, buffers, connector, collision checker and timing evaluator",
+    "parameter_lock": "Class-specific search allowances are fixed before the study and shared by all applicable configurations; no case-ID-dependent settings."
+  },
+  "method": {
+    "branch_I_name": "Reverse-only continuous-curvature planning",
+    "branch_I": {
+      "allowed_direction": "reverse only throughout the local suffix",
+      "excluded_logic": [
+        "forward motion expansion",
+        "gear-change expansion",
+        "multi-cusp terminal connections"
+      ],
+      "direct_step": "Generate the continuous-curvature direct catalogue; validate and time up to three feasible candidates, retaining the minimum complete-trajectory J.",
+      "search_step": "If direct closure fails and the entrance policy permits it, expand reverse-only continuous-curvature motion primitives. At the first state with feasible closure candidates, retain the best evaluated complete trajectory in the bounded closure batch.",
+      "search_cost": "Use an additive geometric cost to order state expansion. Evaluate J only on complete trajectories; no claim that geometric search globally minimizes J.",
+      "incumbent": "Retain a completely validated and timed incumbent when a selection deadline interrupts further work."
+    },
+    "angle": "delta = abs(wrap_to_pi(start_heading - goal_heading))",
+    "classes": [
+      {
+        "name": "small",
+        "degrees": "0 <= delta <= 45",
+        "branch_I_policy": "direct candidates, then reverse-only search with allowance tau_small"
+      },
+      {
+        "name": "medium",
+        "degrees": "45 < delta <= 135",
+        "branch_I_policy": "direct candidates, then reverse-only search with allowance tau_medium"
+      },
+      {
+        "name": "large",
+        "degrees": "135 < delta <= 180",
+        "branch_I_policy": "direct candidates only"
+      }
+    ],
+    "search_allowance_relation": "0 < tau_medium < tau_small; direct checks and all search remain inside the shared query deadline",
+    "search_allowance_values": {
+      "tau_small_seconds": 0.25,
+      "tau_medium_seconds": 0.1
+    },
+    "allowance_status": "Fixed before the 1000-query study; post-direct search allowances.",
+    "branch_II": "Existing goal-side reverse-entry fan construction, including its existing complete-candidate selection.",
+    "branch_III": "Existing start-side forward-departure fan construction, including its existing complete-candidate selection.",
+    "fallback_order": [
+      "II",
+      "III"
+    ],
+    "local_return": "Return after the first successful construction completes its bounded within-construction selection.",
+    "recursion": "Keep the existing prefix primitives, depth/state/cusp caps and whole-query deadline. Recompute entrance class at each child state. Validate and score the retained prefix plus suffix from the original start."
+  },
+  "configurations": [
+    {
+      "id": "full",
+      "label": "三类入口完整方案",
+      "angle_policy": "three classes",
+      "local_order": [
+        "I",
+        "II",
+        "III"
+      ],
+      "prefixes": true,
+      "purpose": "Reference configuration; its superiority remains an experimental question."
+    },
+    {
+      "id": "uniform_123",
+      "label": "无分类，固定一二三",
+      "angle_policy": "none; all tasks receive the full small-angle branch-I allowance",
+      "local_order": [
+        "I",
+        "II",
+        "III"
+      ],
+      "prefixes": true,
+      "compare_to": "full",
+      "purpose": "Does angle-dependent allocation save computation without sacrificing success or execution quality?"
+    },
+    {
+      "id": "only_I",
+      "label": "仅第一分支（无递归）",
+      "angle_policy": "none; full branch-I allowance",
+      "local_order": [
+        "I"
+      ],
+      "prefixes": false,
+      "compare_to": "uniform_123",
+      "purpose": "Measure the coverage and efficiency of the reverse-only local construction.",
+      "command_extra": [
+        "--no-prefix"
+      ]
+    },
+    {
+      "id": "only_II",
+      "label": "仅第二分支（无递归）",
+      "angle_policy": "none",
+      "local_order": [
+        "II"
+      ],
+      "prefixes": false,
+      "compare_to": "uniform_123",
+      "purpose": "Measure the coverage and efficiency of goal-side construction alone.",
+      "command_extra": [
+        "--no-prefix"
+      ]
+    },
+    {
+      "id": "only_III",
+      "label": "仅第三分支（无递归）",
+      "angle_policy": "none",
+      "local_order": [
+        "III"
+      ],
+      "prefixes": false,
+      "compare_to": "uniform_123",
+      "purpose": "Measure the coverage and efficiency of start-side construction alone.",
+      "command_extra": [
+        "--no-prefix"
+      ]
+    },
+    {
+      "id": "uniform_132",
+      "label": "无分类，固定一三二",
+      "angle_policy": "identical to uniform_123",
+      "local_order": [
+        "I",
+        "III",
+        "II"
+      ],
+      "prefixes": true,
+      "compare_to": "uniform_123",
+      "purpose": "Isolate the order of the two one-cusp constructions."
+    },
+    {
+      "id": "layered_I",
+      "label": "分层式零换向第一分支",
+      "angle_policy": "identical to full",
+      "local_order": [
+        "I",
+        "II",
+        "III"
+      ],
+      "branch_I_override": "Use the submitted direct-first length-ordered connector and layered reverse-only graph, under the same class-dependent direct/search gates and time allowances. Keep its intrinsic stopping rule and graph eligibility; do not replace the whole BRS scheduler.",
+      "prefixes": true,
+      "compare_to": "full",
+      "purpose": "Measure replacement of the complete branch-I module with every external condition fixed."
+    },
+    {
+      "id": "two_classes",
+      "label": "两类入口，合并中大夹角",
+      "angle_policy": "delta <= 45 uses full branch I; delta > 45 checks direct candidates only, then falls back to II and III",
+      "local_order": [
+        "I",
+        "II",
+        "III"
+      ],
+      "prefixes": true,
+      "compare_to": "full",
+      "purpose": "Does a separate medium-angle allowance provide useful reverse-only solutions?"
+    },
+    {
+      "id": "first_feasible_I",
+      "label": "第一分支首个可行解即返回",
+      "angle_policy": "identical to full",
+      "local_order": [
+        "I",
+        "II",
+        "III"
+      ],
+      "branch_I_override": "Keep the same generation and expansion rules; set closure-batch feasible-candidate limit to one. Branches II and III retain their existing selection rules.",
+      "prefixes": true,
+      "compare_to": "full",
+      "purpose": "Separate the value of complete-trajectory candidate selection from the search representation."
+    },
+    {
+      "id": "no_prefixes",
+      "label": "关闭递归前缀",
+      "angle_policy": "identical to full",
+      "local_order": [
+        "I",
+        "II",
+        "III"
+      ],
+      "prefixes": false,
+      "compare_to": "full",
+      "purpose": "Measure continuation beyond the root local constructions without changing their budgets."
+    }
+  ],
+  "single_branch_semantics": "Each single-branch ablation runs only its named branch from the original start. Prefix generation and recursive child solving are disabled with --no-prefix. Branch I is globally reverse-only with zero cusps.",
+  "reporting": {
+    "task_groups": "all 100 and fixed original-start heading groups of 33, 33 and 34 tasks; recursion never changes reporting group",
+    "success": "number of valid complete trajectories returned within 10 seconds; denominator includes every attempted task",
+    "planning": [
+      "first feasible time",
+      "return time",
+      "all-attempt mean",
+      "median",
+      "maximum"
+    ],
+    "quality": [
+      "predicted execution time",
+      "additional stops",
+      "cusps",
+      "J"
+    ],
+    "pairing": "For each designated pair, compare J on its common-success tasks, report that count, and list per-task wins/ties/losses and regressions. Do not intersect every single-branch configuration into one artificially small quality set.",
+    "mechanism": [
+      "direct-only success",
+      "reverse-search success",
+      "selected branch",
+      "prefix depth",
+      "expanded states",
+      "evaluated feasible candidates",
+      "collision/time-parameterization work"
+    ],
+    "failure_records": "Keep failures and timeouts; do not score them as zero-cost trajectories."
+  },
+  "decision_rule": "Evaluate success, planning time and execution cost together, both overall and by original angle class. If a simpler configuration matches or improves the reference, use that evidence to simplify or revise the method. Do not claim a benefit for a module unsupported by these comparisons.",
+  "results": "results/internal_ablation100"
+}

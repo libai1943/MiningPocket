@@ -1,6 +1,6 @@
 # Task and result definitions
 
-Each `benchmark/case_NNN.json` contains the original planar metric task. All geometric numeric arrays were converted without changing their floating-point values. `manifest.json` records source and converted-file hashes, map groups, and task provenance. The benchmark combines mining-map-derived tasks with constructed environments and a documented corrected starting pose; it is not a claim that every task is a raw field measurement.
+Each `benchmark/case_NNN.json` contains the original planar metric task. All geometric numeric arrays were converted without changing their floating-point values. `manifest.json` records source and converted-file hashes, map groups, and task provenance. These fixed planar tasks support simulation studies of loading-pocket geometry. Per-task source and construction information is retained in the manifest.
 
 - `start`, `goal`: rear-axle-center `[x, y, heading]`, meters and radians. Start and finish are stationary with zero curvature.
 - `boundary`: occupied map samples `[x, y]`. The implementation also restricts the planning footprint to their convex hull. This is the fixed discrete benchmark map definition.

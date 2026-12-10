@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-10",
+  "purpose": "Verification record for the native HA+CG and RRT*-Connect adaptations.",
+  "scope": {
+    "documentation_only": true,
+    "source_frozen": true,
+    "action": "This file records existing implementation and previously produced checks. No experiment, compilation, parameter change, or source modification is performed while preparing this document.",
+    "formal_comparison": "The checks below are numerical, interface, and tuning diagnostics. They are not the final 100-task sequential comparison.",
+    "common_runtime": "Native C++17 with the shared vehicle, occupied map, required reverse terminal approach, collision checker, time parameterization, and query Context."
+  },
+  "source_snapshot": [
+    {
+      "path": "D:/Chanwo/ExternalComparison/native/src/external_cg.cpp",
+      "sha256": "91B4D289C4E564E4EEDE08CA5BC0D50DA1116C193AEB2BB6645247E61C612DEA"
+    },
+    {
+      "path": "D:/Chanwo/ExternalComparison/native/src/external_rrt.cpp",
+      "sha256": "2747D0C51910D6AB52467607E277F917B8D59192B52174A67C70C5AF1EEC5424"
+    },
+    {
+      "path": "D:/Chanwo/ExternalComparison/native/tests/rrt_cg_geometry.cpp",
+      "sha256": "445C9110B06C0FC284C8826B81B0B0EF9EFEFF807E6551ACE006F601174FED55"
+    }
+  ],
+  "provenance": {
+    "cg_reference": "Dolgov et al., IJRR 2010; CommonParking HA_CG implementation.",
+    "rrt_reference": "Klemm et al., RRT*-Connect: Faster, asymptotically optimal motion planning, ROBIO 2015; CommonParking RRTStarConnect.m.",
+    "source_urls": [
+      "https://github.com/libai1943/CommonParking/blob/main/planners/HA_CG/%2Bhacg/Smooth.m",
+      "https://github.com/libai1943/CommonParking/blob/main/planners/HA_CG/%2Bhacg/Objective.m",
+      "https://github.com/libai1943/CommonParking/blob/main/planners/HA_CG/%2Bhacg/ConjugateGradient.m",
+      "https://github.com/libai1943/CommonParking/blob/main/common/%2Bparking/ResampleByGear.m",
+      "https://github.com/libai1943/CommonParking/blob/main/common/%2Bparking/BiarcLift.m",
+      "https://github.com/libai1943/CommonParking/blob/main/%2Bcp/RRTStarConnect.m"
+    ],
+    "related_documentation": [
+      "D:/Chanwo/ExternalComparison/docs/optimization_adaptation.json",
+      "D:/Chanwo/ExternalComparison/docs/sampling_adaptation.json"
+    ],
+    "adaptation_scope": "These native implementations retain the listed algorithmic mechanisms. The benchmark map representation, physical parameters, deadline, and final J selection are explicitly adapted; they are not asserted to be byte-for-byte reproductions of the original applications."
+  },
+  "cg": {
+    "retained_optimizer": {
+      "initialization": "The common Hybrid A* frontend supplies the initial complete, validated trajectory. CG does not invoke BRS or replace the search frontend.",
+      "objective": [
+        "obstacle-distance potential",
+        "curvature-bound excess",
+        "squared second differences of gear-aware points",
+        "Voronoi potential"
+      ],
+      "direction": "Nonlinear Polak-Ribiere+ conjugate gradient; beta=max(0,g_new dot (g_new-g_old)/(g_old dot g_old)).",
+      "line_search": "Armijo backtracking; descent-direction reset, bounded initial coordinate step, periodic restart, and gradient/step termination.",
+      "passes": "Coarse equal-arclength sampling within each gear run includes exact cusps. Collision/curvature-invalid edges anchor nearby reference nodes. Subsequent anchor passes continue from the already optimized free coordinates. A fine pass fixes primitive interfaces and uses curvature terms.",
+      "fixed_states": "Original start, goal, gear-change positions/headings, gear order, and required terminal reverse segment are retained. First/last neighboring points are anchored as in the source implementation.",
+      "code_references": [
+        {
+          "path": "native/src/external_cg.cpp",
+          "line": 253,
+          "operation": "objective and analytical gradients"
+        },
+        {
+          "path": "native/src/external_cg.cpp",
+          "line": 307,
+          "operation": "PR+ and Armijo"
+        },
+        {
+          "path": "native/src/external_cg.cpp",
+          "line": 370,
+          "operation": "anchored coarse/fine stage"
+        }
+      ]
+    },
+    "map_and_kd": {
+      "map_adapter": "Obstacle clearance uses the common occupied-point map and exterior hull. The sampled GVD uses separated nearest obstacle sites; this adapts the source polygon-map field to the fixed benchmark representation.",
+      "acceleration": "The GVD point set is indexed by an exact Euclidean KD nearest-neighbor query, replacing an exhaustive scan of that same set. The distance value and potential are unchanged; an exact equal-distance tie may select an equivalent nearest site.",
+      "common_validity": "The potential guides optimization. The shared full-vehicle collision checker, not the potential value, decides feasibility.",
+      "code_reference": {
+        "path": "native/src/external_cg.cpp",
+        "line": 90
+      }
+    },
+    "continuous_curvature_transcription": {
+      "reason": "Direct tangent-matched biarc transcription produced numerous small same-gear curvature jumps. Under the shared physical time evaluator, these became artificial stop events. The native adapter removes that representation artifact before assessing the CG output.",
+      "input": "The actual CG-refined geometric path, split at its retained gear-change cusps.",
+      "construction": "Within each gear run, filter the CG path curvature over a bounded arclength window and represent it by consecutive linear-curvature pieces. Adjacent pieces share their endpoint curvature.",
+      "reconstruction": "A seven-parameter local correction (one length scale and six smooth curvature basis amplitudes) solves the original run endpoint position/heading residual. Damped least-norm updates and bounded backtracking are used. Curvature is clipped to the common turning bound.",
+      "preserved_endpoint_curvature": "Each run retains the CG path's original endpoint steering curvature. Zero curvature is not imposed at saturated circular cusp-to-cusp segments. A retained jump into the fixed terminal straight is one physical steering-stop event, not a dense interpolation artifact.",
+      "constraints": {
+        "endpoint_position_tolerance_m": 2e-7,
+        "endpoint_heading_tolerance_rad": 2e-9,
+        "final_common_position_tolerance_m": 0.00001,
+        "final_common_heading_tolerance_rad": 1e-7,
+        "curvature_bound": "abs(kappa)<=1/truck.R",
+        "length_scale_bounds": [
+          0.75,
+          1.35
+        ],
+        "default_transcription_spacing_m": 0.25,
+        "default_widths": "[0.25,0.12,0.06,0.03]*truck.R",
+        "geometric_proximity": "Maximum displacement at corresponding normalized-arclength samples is limited to truck.width/2 by default."
+      },
+      "continuity_scope": "Continuous curvature inside each fitted gear run. Existing physical curvature jumps at gear changes or the preserved terminal-straight interface are retained and timed by the common evaluator.",
+      "acceptance": "A reconstructed complete trajectory must pass the common endpoint, truck, collision, reverse-terminal, and time-profile checks. The common J is evaluated, and only a better valid trajectory replaces the incumbent.",
+      "failure_behavior": "An unsuccessful reconstruction is discarded. The already validated HA/CG incumbent remains available.",
+      "code_references": [
+        {
+          "path": "native/src/external_cg.cpp",
+          "line": 480,
+          "operation": "fixed-endpoint run reconstruction"
+        },
+        {
+          "path": "native/src/external_cg.cpp",
+          "line": 544,
+          "operation": "gear-run transcription"
+        },
+        {
+          "path": "native/src/external_cg.cpp",
+          "line": 598,
+          "operation": "complete validation and final J selection"
+        }
+      ]
+    },
+    "deadline": "The same query Context is used throughout HA, CG, field construction, reconstruction, collision checks, and time parameterization. A bounded CG local budget also applies. Timeout returns the already verified incumbent.",
+    "diagnostic_fields": [
+      "stage_diagnostics",
+      "candidate_diagnostics",
+      "transcription_diagnostics",
+      "effective",
+      "accepted_improvement",
+      "status"
+    ]
+  },
+  "rrt": {
+    "retained_search": [
+      "two alternating trees",
+      "uniform pose sampling",
+      "exact shortest-RS nearest connection with geometric lower-bound pruning",
+      "bounded extension and repeated opposite-tree CONNECT",
+      "near-neighbor parent selection",
+      "rewiring and descendant cost propagation",
+      "complete start-to-terminal-anchor reconstruction"
+    ],
+    "tree_metric": "Geometric Reeds-Shepp arclength is used for nearest connections, tree parent costs, and rewiring. It has not been replaced by HA weighted costs or by the final execution-time objective.",
+    "result_selection": "Complete generated paths are validated and time-parameterized by the common evaluator. The best common J among those actually evaluated is retained.",
+    "candidate_deduplication": {
+      "normalized_path": "Consecutive constant-curvature pieces with the same gear/curvature are merged for the signature.",
+      "quantization": "Signature quantizes lengths at 1e-7 m and curvature at 1e-10 1/m.",
+      "counting": "Repeated complete signatures, including equivalent subdivided paths, do not increment the evaluated candidate count.",
+      "diagnostic_field": "duplicate_candidates_skipped",
+      "code_reference": {
+        "path": "native/src/external_rrt.cpp",
+        "line": 43
+      }
+    },
+    "terminal": "The goal tree starts at goal advanced forward by scene.tail; the full returned path appends that exact straight reverse tail.",
+    "default_source_configuration": {
+      "maxIterations": 10000,
+      "maxNodes": 150000,
+      "candidateLimit": 12,
+      "improveSeconds": 0.2,
+      "stepRadius": 1.5,
+      "nearGammaRadius": 5,
+      "base_seed": 1729,
+      "actual_seed": "base_seed + case_id"
+    },
+    "recommended_initial_tuning_configuration": {
+      "candidateLimit": 100,
+      "improveSeconds": 1,
+      "other_values": "same as source defaults",
+      "status": "Recommendation from the three-case diagnostic; not a claim that the formal configuration has been selected."
+    },
+    "later_integrated_tuning_observation": {
+      "path": "D:/Chanwo/ExternalComparison/results/tuning_all_d/queries.jsonl",
+      "effective": {
+        "candidateLimit": 200,
+        "improveSeconds": 2,
+        "maxIterations": 100000,
+        "stepRadius": 1,
+        "nearGammaRadius": 5
+      },
+      "role": "Existing larger tuning configuration observed in its per-query effective settings. The source defaults and formal configuration are distinct."
+    },
+    "deadline": "The root connection, extension, nearest-neighbor loop, parent selection, rewiring, reconstruction and validation share the original query Context. The already validated incumbent survives Timeout.",
+    "core_reference": {
+      "path": "native/src/external_rrt.cpp",
+      "line": 69
+    }
+  },
+  "prior_selftest": {
+    "source": "D:/Chanwo/ExternalComparison/native/tests/rrt_cg_geometry.cpp",
+    "executable": "D:/Chanwo/ExternalComparison/native/build/rrt_cg_geometry.exe",
+    "observation_source": "Captured stdout of the already completed selftest; this document transcribes that output without rerunning it.",
+    "failures": 0,
+    "objective_gradient_max_relative_error": 1.1180200112618908e-9,
+    "biarc_checked": 30,
+    "biarc_max_position_error_m": 1.9860273225978185e-15,
+    "biarc_max_heading_error_rad": 1.0547118733938987e-14,
+    "rrt_nodes": 181,
+    "rrt_rewires": 26,
+    "rrt_max_parent_cost_error": 2.4868995751603507e-14,
+    "rrt_max_edge_position_error_m": 1.5888218580782548e-14,
+    "rrt_max_edge_heading_error_rad": 1.133107779529596e-15,
+    "rrt_subdivision_dedup": true,
+    "rrt_complete_path_valid": true,
+    "cg_complete_path_valid": true,
+    "cg_timeout_retains_verified_incumbent": true,
+    "continuous_transcription_valid": true,
+    "transcription_position_error_m": 1.4073634785757788e-13,
+    "transcription_heading_error_rad": 4.718447854656915e-15,
+    "transcription_same_gear_curvature_jump": 0
+  },
+  "prior_diagnostics": {
+    "purpose": "Implementation diagnosis and tuning only; elapsed times are not substituted for formal sequential timing.",
+    "files": [
+      {
+        "path": "D:/Chanwo/ExternalComparison/results/tuning_interface_a/queries.jsonl",
+        "content": "Initial native interface records, before the continuous-curvature representation correction."
+      },
+      {
+        "path": "D:/Chanwo/ExternalComparison/results/tuning_all_c/queries.jsonl",
+        "content": "Existing integrated tuning run; see its manifest and per-query settings."
+      },
+      {
+        "path": "D:/Chanwo/ExternalComparison/results/tuning_all_d/queries.jsonl",
+        "content": "Existing integrated tuning run including the corrected CG representation and recorded effective configurations."
+      },
+      {
+        "path": "D:/Chanwo/ExternalComparison/native/tests/rrt_cg_cases.cpp",
+        "content": "Three-case CG candidate-diagnosis harness. Its standalone stdout was captured in the chat; no separate JSONL file is claimed."
+      },
+      {
+        "path": "D:/Chanwo/ExternalComparison/native/tests/rrt_cases.cpp",
+        "content": "Three-case RRT unique-candidate/continuation harness. Its standalone stdout was captured in the chat; no separate JSONL file is claimed."
+      }
+    ],
+    "cg_biarc_artifact_examples": [
+      {
+        "case": 1,
+        "coarse_stops": 91,
+        "fine_stops": 274,
+        "coarse_J": 1218.611923991566,
+        "fine_J": 3306.7446536034176
+      },
+      {
+        "case": 46,
+        "coarse_stops": 41,
+        "fine_stops": 122,
+        "coarse_J": 591.284816287534,
+        "fine_J": 1508.745994041417
+      },
+      {
+        "case": 100,
+        "coarse_stops": 14,
+        "fine_stops": 93,
+        "coarse_J": 277.1218623331765,
+        "fine_J": 1200.77863751944
+      }
+    ],
+    "cg_corrected_examples": [
+      {
+        "case": 1,
+        "HA_initial_J": 140.04045851063862,
+        "HA_CG_J": 111.68970658050813,
+        "extra_stops": 2,
+        "cusps": 1
+      },
+      {
+        "case": 46,
+        "HA_initial_J": 131.3296167743531,
+        "HA_CG_J": 103.95993742461718,
+        "extra_stops": 2,
+        "cusps": 1
+      },
+      {
+        "case": 100,
+        "HA_initial_J": 189.35973552228828,
+        "HA_CG_J": 129.88423819161636,
+        "extra_stops": 3,
+        "cusps": 2
+      }
+    ],
+    "rrt_continuation_examples": [
+      {
+        "case": 1,
+        "default_J": 148.0827426852151,
+        "recommended_J": 148.0827426852151,
+        "recommended_rewires": 25,
+        "recommended_duplicates_skipped": 9
+      },
+      {
+        "case": 46,
+        "default_J": 142.13003535265273,
+        "recommended_J": 142.13003535265273,
+        "recommended_rewires": 33,
+        "recommended_duplicates_skipped": 14
+      },
+      {
+        "case": 100,
+        "default_J": 595.6085085012801,
+        "recommended_J": 356.08598911339305,
+        "recommended_rewires": 37,
+        "recommended_duplicates_skipped": 11
+      }
+    ],
+    "interpretation": "The fixed-point/cusp CG transcription removes representation-induced stop inflation and is audited separately from the optimizer. RRT continuation exercises rewiring; geometric tree length and final execution J remain distinct, so more tree improvement need not improve J on every task."
+  },
+  "build": {
+    "compiler": "D:/Chanwo/tools/llvm-mingw-20261020-ucrt-x86_64/bin/clang++.exe",
+    "language": "C++17",
+    "tested_flags": [
+      "-O3",
+      "-DNDEBUG",
+      "-static"
+    ],
+    "dependencies": "Common native core, geometry, evaluation and RS implementations; search.cpp is additionally linked for the real-case HA+CG harness.",
+    "matlab_dependency": false,
+    "additional_external_solver_dependency": false
+  }
+}

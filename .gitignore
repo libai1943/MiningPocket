@@ -1,5 +1,11 @@
 build/
+native/build/
+native/runtime/
+results/local/
+config/local_settings.json
 __pycache__/
 *.pyc
-results/local/
-benchmark/case_*.json
+*.exe
+*.dll
+*.o
+*.obj

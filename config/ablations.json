@@ -1,0 +1,214 @@
+{
+  "benchmark_cases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+  ],
+  "reference": {
+    "method": "BRS",
+    "configuration": "full",
+    "records": "results/publication/queries.jsonl"
+  },
+  "configurations": [
+    {
+      "id": "uniform_123",
+      "display_name": "Uniform I-II-III",
+      "method": "BRS",
+      "configuration": "uniform_123",
+      "prefixes": true,
+      "arguments": [
+        "--configuration",
+        "uniform_123"
+      ]
+    },
+    {
+      "id": "only_I",
+      "display_name": "Branch I only",
+      "method": "BRS",
+      "configuration": "only_I",
+      "prefixes": false,
+      "arguments": [
+        "--configuration",
+        "only_I",
+        "--no-prefix"
+      ]
+    },
+    {
+      "id": "only_II",
+      "display_name": "Branch II only",
+      "method": "BRS",
+      "configuration": "only_II",
+      "prefixes": false,
+      "arguments": [
+        "--configuration",
+        "only_II",
+        "--no-prefix"
+      ]
+    },
+    {
+      "id": "only_III",
+      "display_name": "Branch III only",
+      "method": "BRS",
+      "configuration": "only_III",
+      "prefixes": false,
+      "arguments": [
+        "--configuration",
+        "only_III",
+        "--no-prefix"
+      ]
+    },
+    {
+      "id": "uniform_132",
+      "display_name": "Uniform I-III-II",
+      "method": "BRS",
+      "configuration": "uniform_132",
+      "prefixes": true,
+      "arguments": [
+        "--configuration",
+        "uniform_132"
+      ]
+    },
+    {
+      "id": "layered_I",
+      "display_name": "Layered Branch I",
+      "method": "BRS",
+      "configuration": "layered_I",
+      "prefixes": true,
+      "arguments": [
+        "--configuration",
+        "layered_I"
+      ]
+    },
+    {
+      "id": "two_classes",
+      "display_name": "Two entrance classes",
+      "method": "BRS",
+      "configuration": "two_classes",
+      "prefixes": true,
+      "arguments": [
+        "--configuration",
+        "two_classes"
+      ]
+    },
+    {
+      "id": "first_feasible_I",
+      "display_name": "First-feasible Branch I",
+      "method": "BRS",
+      "configuration": "first_feasible_I",
+      "prefixes": true,
+      "arguments": [
+        "--configuration",
+        "first_feasible_I"
+      ]
+    },
+    {
+      "id": "no_prefixes",
+      "display_name": "Without prefixes",
+      "method": "BRS",
+      "configuration": "no_prefixes",
+      "prefixes": false,
+      "arguments": [
+        "--configuration",
+        "no_prefixes",
+        "--no-prefix"
+      ]
+    }
+  ]
+}

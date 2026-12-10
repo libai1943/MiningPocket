@@ -1,0 +1,90 @@
+{
+  "source_file": "native/src/external_sampling.cpp",
+  "entrypoint": "mp::Result mp::externalSampling(const Scene&, World&, const Options&, const std::string&, const json&)",
+  "methods": [
+    "BiRRT-HC",
+    "CC-PRM"
+  ],
+  "state": "implemented; geometry tests passed; benchmark tuning and formal comparison not performed by this subtask",
+  "sources": {
+    "CommonParking": "d5869fab112a3cd31f052d5d2e497d88e2b3e7b9",
+    "steering_functions_upstream": "e7713c2ac08579a41120c5150738a2e90e7f3e21",
+    "upstream_added_families": [
+      "HC00",
+      "HC0pm",
+      "HCpm0"
+    ]
+  },
+  "compilation": {
+    "compiler": "D:/Chanwo/tools/llvm-mingw-20261020-ucrt-x86_64/bin/clang++.exe",
+    "flags": "-std=c++17 -O3 -DNDEBUG -static",
+    "include": "native/third_party/steering_functions/include",
+    "sources": [
+      "native/src/external_sampling.cpp",
+      "native/third_party/steering_functions/src/hc_cc_state_space/*.cpp",
+      "native/third_party/steering_functions/src/utilities/utilities.cpp"
+    ],
+    "no_runtime_dependencies": [
+      "MATLAB",
+      "MATLAB Engine",
+      "MATLAB Runtime",
+      "Navigation Toolbox",
+      "ROS",
+      "Eigen"
+    ],
+    "note": "The existing deterministic HC_CC_State_Space subset omits covariance propagation, so this build does not require Eigen."
+  },
+  "common_defaults": {
+    "transition_length_over_radius": 0.26666666666666666,
+    "sampling_padding_over_radius": 0,
+    "maximum_nodes": 2500,
+    "improvement_seconds": 0.5,
+    "maximum_solutions": 30,
+    "return_first_solution": false,
+    "seed": "explicit seed overrides seed_base + task id"
+  },
+  "BiRRT_HC_defaults": {
+    "neighbour_gamma_over_radius": 1.8,
+    "goal_bias_probability": 0.05,
+    "soft_clearance_over_radius": 0.06,
+    "clearance_step_over_radius": 0.05,
+    "internal_cost_weights": [
+      1,
+      2,
+      1,
+      1
+    ],
+    "maximum_iterations": 100000,
+    "seed_base": 66000
+  },
+  "CC_PRM_defaults": {
+    "nearest_neighbours": 16,
+    "heading_metric_weight": 1,
+    "maximum_iterations": 25000,
+    "maximum_roadmap_nodes": 2500,
+    "seed_base": 2004064
+  },
+  "adaptations": [
+    "HC dispatches between HC00, HC0pm, HCpm0 and HCpmpm according to actual endpoint curvature; endpoints are checked after conversion.",
+    "HC internal length cost is normalized by truck radius; cusp count, normalized curvature integral and soft clearance retain the source full-path ranking structure.",
+    "HC soft clearance is estimated by extra-body-expansion bisection at global radius-scaled samples; this only ranks candidates and does not change the common hard collision buffer.",
+    "CC-PRM retains directed edges, the nine-family CC connector and the topological connector; an incremental Dijkstra relaxation exports a connected complete path immediately.",
+    "Every generated complete route is validated and profiled with the shared accept function; the lowest J incumbent is retained even if subsequent graph length decreases increase execution cost.",
+    "Both methods search to goal plus minimumStraight along its heading and append the required straight reverse tail.",
+    "The existing shared Context is used unchanged; Timeout is caught inside the planner so completed incumbents survive.",
+    "All search loops call the shared deadline. Closed-form steering kernels use finite family enumerations with checks immediately before and after.",
+    "No historical paths, results, case-specific constants or per-case performance seeds are used."
+  ],
+  "geometry_selftest": {
+    "source": "native/tests/sampling_geometry.cpp",
+    "program": "native/build/sampling_geometry.exe",
+    "connections": 320,
+    "rejected": 0,
+    "failures": 0,
+    "max_position_error_m": 1.3796244387938543e-13,
+    "max_heading_error_rad": 2.9094646189298464e-15,
+    "max_endpoint_curvature_error": 0,
+    "max_reverse_position_error_m": 1.1560743346117796e-13,
+    "purpose": "Numerical interface validation, not a benchmark or timing result"
+  }
+}

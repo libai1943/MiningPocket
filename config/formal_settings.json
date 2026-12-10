@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "status": "frozen",
+  "seed": 1729,
+  "common_ha": {
+    "xy_resolution_m": 1.0,
+    "yaw_resolution_deg": 5,
+    "primitive_length_m": 3,
+    "steering_fractions": [
+      -1,
+      -0.5,
+      0,
+      0.5,
+      1
+    ],
+    "shot_interval": 5,
+    "reverse_weight": 2,
+    "gear_penalty_m": 10,
+    "steering_change_weight_m": 4
+  },
+  "methods": {
+    "HA": {},
+    "CC-A*": {
+      "shot_interval": 5,
+      "primitive_lengths_m": [
+        4,
+        8,
+        12
+      ],
+      "shot_radii_R": [
+        1,
+        1.3,
+        1.7
+      ],
+      "shot_ramps_m": [
+        4,
+        8
+      ],
+      "shot_candidates_per_gear": 6,
+      "maximum_cusps": 3,
+      "improvement_seconds": 0.25,
+      "candidate_limit": 30
+    },
+    "BIAGT": {
+      "primitive_length_m": 3,
+      "connect_radius_R": 8,
+      "heuristic_radius_R": 4,
+      "duplicate_radius_m": 1,
+      "heuristic_weight": 1.5,
+      "shot_interval": 5,
+      "connection_targets": 3,
+      "proximity_radius_R": 1.3333333333333333
+    },
+    "RRT*-Connect": {
+      "seed": 1729,
+      "candidateLimit": 100,
+      "improveSeconds": 1,
+      "maxIterations": 100000,
+      "stepRadius": 1.5,
+      "nearGammaRadius": 5
+    },
+    "BiRRT-HC": {
+      "seed_base": 1729,
+      "improvement_seconds": 1,
+      "maximum_solutions": 100,
+      "transition_length_over_radius": 0.13333333333333333
+    },
+    "CC-PRM": {
+      "seed_base": 1729,
+      "improvement_seconds": 0.5,
+      "nearest_neighbours": 16
+    },
+    "HA+CG": {
+      "maxSeconds": 3
+    },
+    "HA+LIOM": {
+      "max_iterations": 250,
+      "node_spacing_m": 4,
+      "outer_iterations": 4,
+      "validation_reserve_seconds": 0.3
+    },
+    "C-MINLP": {
+      "search_candidate_limit": 30,
+      "search_improve_seconds": 0.5,
+      "max_iterations": 1200,
+      "node_spacing_m": 4,
+      "collision_refinement_iterations": 3,
+      "validation_reserve_seconds": 0.3
+    }
+  },
+  "selection_note": "One task-wide configuration per method, chosen from sequential development runs before formal100. Shared HA parameters apply identically to HA/HA+CG/HA+LIOM and corresponding GHA parameters. No case-specific settings."
+}

@@ -1,0 +1,46 @@
+{
+  "queries": 1000,
+  "counts": {
+    "uniform_132": [
+      99,
+      100
+    ],
+    "first_feasible_I": [
+      100,
+      100
+    ],
+    "layered_I": [
+      100,
+      100
+    ],
+    "only_II": [
+      55,
+      100
+    ],
+    "full": [
+      100,
+      100
+    ],
+    "only_III": [
+      84,
+      100
+    ],
+    "no_prefixes": [
+      97,
+      100
+    ],
+    "two_classes": [
+      100,
+      100
+    ],
+    "only_I": [
+      66,
+      100
+    ],
+    "uniform_123": [
+      99,
+      100
+    ]
+  },
+  "provenance": "record_provenance.json"
+}

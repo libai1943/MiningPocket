@@ -1,0 +1,194 @@
+{
+  "status": "native implementation adaptation; tuning and functional validation, not formal benchmark results",
+  "source_file": "native/src/external_optimization.cpp",
+  "interface": "Result externalOptimize(const Scene&, World&, const Options&, const std::string& method, const Result& initial, const json& settings)",
+  "sources": {
+    "HA+LIOM": {
+      "paper": "Optimization-Based Trajectory Planning for Autonomous Parking With Irregularly Placed Obstacles: A Lightweight Iterative Framework",
+      "doi": "10.1109/TITS.2021.3109011",
+      "repository": "https://github.com/libai1943/ParkingMotionPlanningTITS21",
+      "files": [
+        "cpp/src/main.cpp",
+        "cpp/src/planning.hpp"
+      ],
+      "frontend": "shared HA, supplied by caller"
+    },
+    "C-MINLP": {
+      "paper": "Mixed-Integer and Conditional Trajectory Planning for an Autonomous Mining Truck in Loading/Dumping Scenarios: A Global Optimization Approach",
+      "doi": "10.1109/TIV.2022.3214777",
+      "repository": "https://github.com/libai1943/C-MINLP2023",
+      "files": [
+        "cpp/src/main.cpp"
+      ],
+      "frontend": "generalized HA, supplied by caller; no fixed mining_reference API",
+      "repository_scope": "The supplied repository is the author's book companion reimplementation, not the original student code; the publication identifies the method."
+    }
+  },
+  "transcription": {
+    "claim": "Spatial-domain adaptation of the optimization mechanisms. It is not an algebraically equivalent or line-by-line reproduction of the published time-domain Euler transcription.",
+    "variables": [
+      "rear-axle node x, y, unwrapped heading",
+      "incoming node curvature",
+      "nonnegative node speed",
+      "unsigned segment length",
+      "independent outgoing curvature at the initial node and every gear cusp",
+      "stationary steering/gear-change duration at those nodes"
+    ],
+    "motion": "Within each moving segment curvature is affine in unsigned arc length. The same common advance() integrator used for final execution defines pose propagation. Gear is fixed to the supplied initial path.",
+    "moving_time": "tau_i = 2 L_i / (v_i + v_(i+1)); acceleration is (v_(i+1)^2-v_i^2)/(2 L_i). This is the NLP timing model; the returned path is always time-parameterized again by the common evaluator.",
+    "stationary_time": "At a cusp wait >= gear_time+settle_time and wait >= +/-Delta_phi/steering_rate+settle_time. At the initial node the same steering bounds hold without a gear-change lower bound. The initial steering slot includes a constant settle_time in the NLP; the common final evaluator counts this only when an actual initial steering adjustment is retained.",
+    "controls": "phi = atan(wheelbase*curvature); moving omega = (phi_(i+1)-phi_i)/tau_i.",
+    "LIOM_objective": "sum moving tau + sum stationary wait + w_a sum a_i^2 + w_phi sum phi_(i+1)^2 + w_omega sum omega_i^2 + rho sum ||exact local pose residual||^2; heading residual is scaled by wheelbase.",
+    "C_MINLP_objective": "sum moving tau + sum stationary wait + w_a sum (a_i^2 + mean_speed_i^2 * omega_i^2).",
+    "LIOM_constraints": "Box bounds, shared physical inequalities and independent corridor constraints; local moving-pose equations are SOFT penalties. A hard exact-replay terminal constraint is added for compatibility with the common endpoint requirement.",
+    "C_MINLP_constraints": "Local moving-pose equations are HARD equalities; fixed gear sequence; fixed reference trust region and corridor side assignments. Violating intermediate samples may add constraints using the original reference geometry.",
+    "LIOM_iteration": "Up to outer_iterations NLP solves, with corridor reconstruction; if a proposed path is independently valid, its exact replay becomes the corridor reference. Every accepted incumbent is retained unless a lower common J is found.",
+    "stationary_steering_scope": "Independent curvature is supported at the start and gear cusps. Same-direction segments share curvature at nodes; the current transcription does not introduce additional same-gear stationary steering nodes.",
+    "continuous_geometry": "Common exact piecewise-linear-curvature Path is the executable representation. Euler state polygons are never treated as executable paths."
+  },
+  "shared_task_parameters": {
+    "read_from": "Scene and World.params passed by caller; no hardcoded passenger-car dimensions",
+    "items": [
+      "front/rear body dimensions",
+      "wheelbase",
+      "width",
+      "minimum turning radius",
+      "0.5 m safety margin from common Params",
+      "start and goal",
+      "fixed terminal reverse straight tail",
+      "forward/reverse speed bounds",
+      "acceleration/braking",
+      "lateral acceleration",
+      "steering rate",
+      "shift and settle time",
+      "common stop penalty",
+      "shared query deadline"
+    ],
+    "corridor_geometry": "For each reference pose, occupied map samples are assigned to a separating face of the inflated rectangular footprint. The resulting four side planes and original convex hull constrain all four body corners.",
+    "hull_constraint": "Each corner's maximum violation of all ORIGINAL convex-hull planes is constrained <=0; no hull vertex or plane is discarded. The active-plane derivative is used with a limited-memory Hessian.",
+    "sweep_padding": "The NLP footprint also includes the same motion-coverage padding used by the common continuous collision checker: max(check_step,verify_step)/2*(1+rho_body/R)+1e-5. This is not an additional task safety margin.",
+    "inter_node_collision_refinement": "If a nearly terminal-feasible optimized path fails public collision validation, sample at both public check-step grids. Add separating-plane constraints at the detected fractions, using the ORIGINAL safe reference path; retain all existing constraints and fixed modes.",
+    "steering_bound": "Conservative interval bound wheelbase*abs(dk/ds)*max(v_i,v_(i+1)) <= steering_rate; it omits the >=1 denominator of the exact d(atan(wb*k))/ds expression.",
+    "lateral_bound": "Both endpoint speeds are combined with both endpoint curvature values, conservatively bounding the whole interval."
+  },
+  "numeric_terminal_correction": {
+    "eligibility": "Only replay position error <1e-3 m and heading error <1e-4 rad.",
+    "procedure": "At most 10 damped least-norm Newton corrections using exact replay endpoint sensitivities, projected into curvature/length bounds.",
+    "limits": "Revert if any segment length changes >0.02 m or any curvature changes >5e-4 1/m.",
+    "fixed": "Gear, terminal straight-tail lengths and zero curvatures, vehicle parameters and obstacle data are never changed.",
+    "audit": "Logs before/after position and heading error, iteration count, maximum length and curvature changes. Whole-path collision and common speed profile are recalculated."
+  },
+  "defaults": {
+    "HA+LIOM": {
+      "node_spacing_m": 4.0,
+      "soft_dynamics_weight": 100000.0,
+      "outer_iterations": 4,
+      "max_iterations": 250,
+      "acceleration_weight": 0.025,
+      "steering_angle_weight": 0.00083983,
+      "steering_rate_weight": 0.0051
+    },
+    "C-MINLP": {
+      "node_spacing_m": 4.0,
+      "max_iterations": 1200,
+      "collision_refinement_iterations": 3,
+      "acceleration_weight": 0.025
+    },
+    "shared": {
+      "trust_region_m": 5.0,
+      "heading_trust_rad": 1.2,
+      "length_lower_ratio": 0.35,
+      "length_upper_ratio": 2.0,
+      "nlp_tolerance": 1e-07,
+      "validation_reserve_seconds": 0.3,
+      "linear_solver": "ma27",
+      "print_level": 0
+    },
+    "runtime": "If omitted, ipopt_runtime resolves to ../runtime/ipopt relative to the executable directory. Explicit settings may override it."
+  },
+  "deadline_and_acceptance": {
+    "shared": "Construction, corridor scans, objective/constraint/Jacobian evaluation, Ipopt intermediate callback, collision refinement, endpoint correction, common validation and common profiling use the original shared Context.",
+    "native_callbacks": "No exception crosses a C callback. Callback errors/deadline return 0 to Ipopt.",
+    "limitation": "An individual native factorization cannot be preempted safely. The configured reserve covers return/validation; the enclosing caller enforces the actual elapsed deadline and rejects overruns.",
+    "acceptance": "Both common step and finer verification step must pass. The common profile must be valid. Only a lower common J replaces the supplied initial solution.",
+    "incumbent": "Any failed/timeout/worse optimized candidate retains the already valid caller initial result. Runtime loading failure is a setup failure, not an optimization success.",
+    "counts": "Retains initial expanded and first-feasible time; adds valid optimized candidate counts."
+  },
+  "build_and_runtime": {
+    "compiler": "clang++ -std=c++17 -O3 -DNDEBUG -static; no additional import library needed",
+    "optimizer": "Ipopt C ABI loaded dynamically; limited-memory Hessian; ma27 currently selected from the existing local runtime",
+    "dependencies": "native/runtime/ipopt contains copied local DLLs for functional testing. MATLAB, MATLAB Engine, MATLAB Runtime, CasADi and protected planning libraries are not required.",
+    "distribution_note": "The copied HSL/ma27 runtime is for the present machine. Its redistribution permission has not been verified. Do not publish all runtime DLLs automatically; either verify applicable licenses or supply an appropriately licensed Ipopt build."
+  },
+  "validation": {
+    "test_driver": "native/tests/optimizer_smoke.cpp",
+    "not_formal": "All tests here are adaptation/functional checks and exclude the frontend from optimizer timing; they must not enter the formal comparison table.",
+    "derivative_check_case46": {
+      "free_columns": 218,
+      "objective_max_relative_error": 3.816774710452219e-08,
+      "constraint_max_relative_error": 3.781675017926179e-08
+    },
+    "test_result_files": [
+      "results/optimizer_test_case1_LIOM.json",
+      "results/optimizer_test_case46_CMINLP.json"
+    ],
+    "original_method_untouched": "D:/Chanwo/MiningPocketCpp is read only; its executable was used only to obtain real functional-test initial paths.",
+    "functional_success": [
+      {
+        "test_only": true,
+        "case": 1,
+        "method": "HA+LIOM",
+        "initial_J": 140.04045851063862,
+        "returned_J": 88.90303368809857,
+        "seconds_excluding_frontend": 3.8444459,
+        "public_validation": true,
+        "path_changed": true,
+        "position_error": 1.0515453608820874e-13,
+        "heading_error": 2.9094646189298464e-15
+      },
+      {
+        "test_only": true,
+        "case": 46,
+        "method": "C-MINLP",
+        "initial_J": 112.5620079097514,
+        "returned_J": 65.97849317942196,
+        "seconds_excluding_frontend": 6.5102132,
+        "public_validation": true,
+        "path_changed": true,
+        "position_error": 3.385729764129395e-09,
+        "heading_error": 4.1162031629044495e-10
+      }
+    ],
+    "final_derivative_checks": [
+      {
+        "method": "C-MINLP",
+        "case": 46,
+        "free_columns": 218,
+        "collision_cuts": 6,
+        "objective_max_relative_error": 3.816774710452219e-08,
+        "constraint_max_relative_error": 8.132712306402098e-08
+      },
+      {
+        "method": "HA+LIOM",
+        "case": 1,
+        "free_columns": 194,
+        "collision_cuts": 6,
+        "objective_max_relative_error": 1.1712960701793512e-05,
+        "constraint_max_relative_error": 6.987661344603976e-08,
+        "note": "Finite-difference check of the large soft-penalty objective; reporting measured error rather than conflating it with the hard-constraint derivative error."
+      }
+    ],
+    "interface_check": {
+      "case": 1,
+      "method": "C-MINLP",
+      "max_iterations": 3,
+      "public_validation": true,
+      "incumbent_retained": true,
+      "expanded_preserved": 77,
+      "candidates_preserved": 7,
+      "first_preserved": 0.001,
+      "seconds_excluding_frontend": 0.0092428
+    }
+  },
+  "source_sha256": "1d20d788dadfdfa38b2bf3a6bbbfe3f39870b84f8df20dea2fdc439aafbea521"
+}

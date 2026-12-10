@@ -1,0 +1,54 @@
+{
+  "queries": 1000,
+  "unique_case_method_pairs": 1000,
+  "successful_paths_validated": 991,
+  "validation_failures": 0,
+  "shared_HA_frontend_mismatches": [],
+  "maximum_query_seconds_all": 9.8173456,
+  "maximum_query_seconds_success": 9.5356412,
+  "first_solution_after_return": [],
+  "source_hash_mismatches": [],
+  "input_hash_mismatches": [],
+  "settings_hash_matches": true,
+  "executable_hash_matches": true,
+  "runner_hash_matches": true,
+  "runtime_hash_scope": "Dependency hashes recorded after completion, not retroactively added to the pre-run manifest.",
+  "runtime_sha256": {
+    "libblas.dll": "7850d0ee080586683d9911472c42bd10f5a19a2774677ca855e6227cbdb1bba5",
+    "libcoinasl-2.dll": "e2d7980b1886dd82c6189c69905bc373dcbd12099f9d001f72bd0daaa1aff348",
+    "libcoinhsl-2.dll": "5424e9f38a29cb14f1435c9a4493d2185c94b69b693bb3538f0637c9926f98a5",
+    "libgcc_s_seh-1.dll": "38cf96743993dbf30d4ffa7e7fc6bf5108921977597d3d80c7281e09ec9f8216",
+    "libgfortran-5.dll": "d517211f5b13852a958afdc792c330899e389797bff8bef812eb6685d5940126",
+    "libgomp-1.dll": "07b8e148298f4b7bbbb79f98aaabea45193990724834249887e71f7753c34234",
+    "libipopt-3.dll": "70e9ce87d32a4e35337b845d526d7b02acd4f2272de23bb6db23e19ea72a6c55",
+    "libipoptamplinterface-3.dll": "66eb9d2077e3c6e53131371c0feb5c7eb4c86e4fb2f5527a6d365ed949e548af",
+    "liblapack.dll": "3324ad2f02871645624da6728e887c1b17ef85fcf42b590bdd7294d80fcdcb07",
+    "libmetis.dll": "8f8a6bdd8afa6d64408c66258723f4558c71c55a68ca032ee04af21944b7974e",
+    "libquadmath-0.dll": "3bfe09e86cbd038850aa9250003d3bc2a4d296ba1c30710a3e22e74a50461175",
+    "libsipopt-3.dll": "70fa410f1667bccaad860687338fb696b205122a2c81211994808ca3e10255b0",
+    "libstdc++-6.dll": "be90a65393658520b1730419396285c3d20b0eae3a4e47b47fe51dcbc049b9f2",
+    "libwinpthread-1.dll": "863893f1cd495212c487f4e1fde08d5cd1aa9169a23e90036ca8e28c0e35b7ee"
+  },
+  "optimization_acceptance": {
+    "HA+CG": {
+      "valid_initials": 100,
+      "improved_gt_1e_minus6": 84,
+      "improved_gt_1": 82,
+      "worse_gt_1e_minus6": 0
+    },
+    "HA+LIOM": {
+      "valid_initials": 100,
+      "improved_gt_1e_minus6": 98,
+      "improved_gt_1": 98,
+      "worse_gt_1e_minus6": 0
+    },
+    "C-MINLP": {
+      "valid_initials": 99,
+      "improved_gt_1e_minus6": 60,
+      "improved_gt_1": 60,
+      "worse_gt_1e_minus6": 0
+    }
+  },
+  "environment": "Queries executed serially on logical CPU 2. Logged background includes ipf_helper.exe and ordinary desktop services; no parallel compilation or planning experiments recorded. Logs are before/after process snapshots, not exclusive-core instrumentation.",
+  "measurement_scope": "Internal query wall time includes planning, validation and parameterization; executable startup, JSON I/O and results saving are outside this measurement."
+}

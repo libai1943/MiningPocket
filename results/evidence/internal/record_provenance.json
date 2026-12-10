@@ -1,0 +1,18 @@
+{
+  "records": 1000,
+  "replaced_records": 300,
+  "preserved_records": 700,
+  "same_executable_sha256": "89c481cc025df2b026d6a4c02935ea43df1b72b2b2e30dba757aa76fada51e87",
+  "single_branch_flag": "--no-prefix",
+  "single_branch_runs": "../internal_single_branches100/queries.jsonl",
+  "preserved_configurations": [
+    "first_feasible_I",
+    "full",
+    "layered_I",
+    "no_prefixes",
+    "two_classes",
+    "uniform_123",
+    "uniform_132"
+  ],
+  "note": "Only three ablations were rerun. The other seven configurations retain their original measured paths and times."
+}

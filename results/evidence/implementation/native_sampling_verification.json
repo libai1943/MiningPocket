@@ -1,0 +1,510 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-10",
+  "purpose": "Native sampling-planner implementation verification and read-only BIAGT source audit.",
+  "scope": {
+    "code_frozen": true,
+    "frozen_sampling_source": "D:/Chanwo/ExternalComparison/native/src/external_sampling.cpp",
+    "frozen_sampling_source_sha256": "8B2AB659C5D441897BC7EFEC778ABB9CE878FC253791894AB6C3E5E818C04347",
+    "documentation_only": "This document imports already-produced test output. Creating it does not run experiments or modify source.",
+    "formal_results": "These checks are numerical/interface checks, not the 100-task formal comparison.",
+    "future_review": "After formal timing ends, review successful outputs' same-direction curvature joins and stop events. Do not perform parallel trajectory recomputation during formal timing."
+  },
+  "provenance": {
+    "CommonParking_commit": "d5869fab112a3cd31f052d5d2e497d88e2b3e7b9",
+    "upstream_steering_commit": "e7713c2ac08579a41120c5150738a2e90e7f3e21",
+    "upstream_added_endpoint_families": [
+      "HC00",
+      "HC0pm",
+      "HCpm0"
+    ],
+    "licenses": "D:/Chanwo/ExternalComparison/native/third_party/steering_functions/",
+    "implementation_notes": "D:/Chanwo/ExternalComparison/docs/sampling_native_implementation.json"
+  },
+  "hc_cc_verification": {
+    "endpoint_dispatch": {
+      "issue": "The original HC MEX selected HCpmpm even when root curvature was zero; that family requires maximal signed endpoint curvature.",
+      "implemented": "Select HC00 for zero/zero, HC0pm for zero/maximal, HCpm0 for maximal/zero and HCpmpm for maximal/maximal endpoints.",
+      "references": [
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/external_sampling.cpp",
+          "line": 98
+        },
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/external_sampling.cpp",
+          "line": 112
+        },
+        {
+          "path": "D:/Chanwo/ExternalComparison/sources/CommonParking/planners/BiRRT_HC/native/hc_steer_mex.cpp",
+          "line": 1
+        }
+      ],
+      "checks": "Convert original controls to shared Piece objects and check integrated position, heading, endpoint curvature, curvature magnitude, and required joint continuity."
+    },
+    "curvature_and_direction": {
+      "implemented": "HC preserves curvature jumps at direction-change cusps and rejects jumps at same-direction joins. CC connection conversion checks curvature continuity at every joint.",
+      "evaluation": "Whole-trajectory shared collision validation uses continuous=false because that flag otherwise rejects all curvature jumps, including physically timed cusp steering. Actual discontinuities are retained for the common profile.",
+      "reverse_controls": "Reverse Piece order, swap k0/k1, and negate gear. Curvature sign itself is not negated.",
+      "references": [
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/external_sampling.cpp",
+          "line": 79
+        },
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/external_sampling.cpp",
+          "line": 143
+        },
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/evaluation.cpp",
+          "line": 228
+        }
+      ]
+    },
+    "search_and_incumbent": {
+      "BiRRT_HC": "Preserves two sampled trees, HC steering, full-path parent cost, rewiring with descendant updates, and opposite-tree bridges.",
+      "CC_PRM": "Preserves a directed roadmap with CC steering and geometric-length edge weights. Incremental Dijkstra exports a newly connected route without postponing all reconstruction until sampling ends.",
+      "acceptance": "Every completed route is checked and time-parameterized by the common accept function. The lowest final J among completed evaluated candidates is retained.",
+      "terminal": "Search targets the anchor at goal + minimumStraight*[cos(goal.heading),sin(goal.heading)] and appends the required straight reverse tail.",
+      "references": [
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/external_sampling.cpp",
+          "line": 241
+        },
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/external_sampling.cpp",
+          "line": 253
+        },
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/external_sampling.cpp",
+          "line": 335
+        },
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/external_sampling.cpp",
+          "line": 347
+        },
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/evaluation.cpp",
+          "line": 307
+        }
+      ]
+    },
+    "deadline": {
+      "implemented": "Uses the existing shared Context without restarting its clock. Search and collision loops check the shared deadline; the planner catches Timeout while retaining a completed incumbent.",
+      "standalone": "Creates a local Context only when called without an existing one.",
+      "bounded_kernels": "Closed-form steering calls use finite family enumeration; deadline checks surround each call. Search, graph propagation and clearance-sampling loops check internally.",
+      "references": [
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/external_sampling.cpp",
+          "line": 413
+        },
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/external_sampling.cpp",
+          "line": 424
+        },
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/external_sampling.cpp",
+          "line": 466
+        }
+      ]
+    },
+    "tests": {
+      "source": "D:/Chanwo/ExternalComparison/native/tests/sampling_geometry.cpp",
+      "existing_output": "D:/Chanwo/ExternalComparison/results/sampling_geometry_selftest.json",
+      "geometry": {
+        "description": "160 random HC connections spanning zero and +/- maximal endpoint curvature, plus 160 random zero-endpoint CC connections.",
+        "checks": [
+          "Endpoint position and heading",
+          "Endpoint curvature",
+          "Forward/reverse control integration",
+          "Required joint continuity",
+          "Finite valid output from common time parameterization"
+        ],
+        "references": [
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/tests/sampling_geometry.cpp",
+            "line": 15
+          }
+        ]
+      },
+      "interfaces": {
+        "description": "Both methods in one open and one blocked synthetic world. Improvement continues to a short deadline so timeout-incumbent retention is exercised.",
+        "limits_seconds": [
+          0.3,
+          0.7
+        ],
+        "reserve_seconds": 0.02,
+        "checks": [
+          "Successful complete output retained at deadline",
+          "Returned trajectory passes common finer-step validation",
+          "Final required reverse tail remains present",
+          "Returned time stays within configured test limit plus the stated test tolerance"
+        ],
+        "references": [
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/tests/sampling_geometry.cpp",
+            "line": 38
+          },
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/tests/sampling_geometry.cpp",
+            "line": 48
+          },
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/tests/sampling_geometry.cpp",
+            "line": 54
+          }
+        ],
+        "interpretation": "Some search connection candidates were rejected by the endpoint/interface gate; these are rejected candidates, not accepted invalid output. All four returned trajectories passed validation."
+      },
+      "caveat": "Finite numerical tests establish these checked interfaces. They do not prove all possible connector cases, global completeness, or formal benchmark success."
+    },
+    "effective_parameters": {
+      "reference": {
+        "path": "D:/Chanwo/ExternalComparison/native/src/external_sampling.cpp",
+        "line": 441
+      },
+      "fields": "The output records curvature/ramp scales, neighbour and sampling scales, cost weights, node/iteration limits, seed, first-solution/improvement policy, reverse-tail length and the shared deadline, reserve, buffer and checking steps."
+    }
+  },
+  "biagt_audit": {
+    "paper": {
+      "title": "Hierarchical Planning for Autonomous Parking in Dynamic Environments",
+      "authors": [
+        "Yebin Wang",
+        "Emma Hansen",
+        "Heejin Ahn"
+      ],
+      "venue": "IEEE Transactions on Control Systems Technology",
+      "year": 2024,
+      "extracted_text": "D:/Chanwo/TVT_Manuscript/research/BIAGT.txt",
+      "reviewed_scope": "Section III static path planner, Algorithms 1-2; dynamic-obstacle scheduling is outside this benchmark adaptation."
+    },
+    "fixes_applied_by_root": [
+      {
+        "id": "fresh_node_connection_counter",
+        "prior_issue": "The connection code ran only for fresh nodes, but periodic eligibility used total expanded count, which also counts the second expansion mode of the same node.",
+        "consequence": "If fresh and second-mode expansions alternate in an unlucky phase, an even shot interval can fall repeatedly on second-mode expansions and suppress the intended periodic connection attempts.",
+        "correction": "Increment freshExpansions within the fresh-node block and use that counter for the periodic connection test; preserve the initial root attempts.",
+        "references": [
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 366
+          },
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 389
+          },
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 399
+          }
+        ],
+        "verification": "Read-only inspection confirms the root's correction is present. This document does not claim a new timing measurement."
+      },
+      {
+        "id": "reverse_tree_fixed_tail_gear_interface",
+        "prior_issue": "The goal-tree root had no incoming gear, so its first outward edge's reversed execution omitted the internal gear-change penalty when it arrived at the anchor in forward gear and then joined the required reverse tail.",
+        "correction": "Initialize the goal-tree root gear to +1 in outward tree coordinates, representing -1 in actual execution; keep the start-tree root gear at 0.",
+        "consequence": "The internal goal-tree accumulated cost accounts for the known tail interface. Constant tail travel length need not be added because it is common to candidates.",
+        "references": [
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 360
+          },
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 444
+          },
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/geometry.cpp",
+            "line": 255
+          }
+        ],
+        "verification": "Read-only inspection confirms the initialization. Final trajectory safety and stop timing were already checked by the common evaluator."
+      },
+      {
+        "id": "deadline_inside_long_scans",
+        "prior_issue": "Opposite-tree distance scans, same-tree duplicate scans, opposite-tree heuristic scans and parent-chain reconstruction could execute substantial work between outer deadline checks.",
+        "correction": "Check the shared deadline periodically within these loops.",
+        "references": [
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 33
+          },
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 392
+          },
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 435
+          },
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 448
+          }
+        ],
+        "verification": "Read-only inspection confirms periodic checks. No formal runtime bound is inferred from this source inspection alone."
+      }
+    ],
+    "threshold_semantics": {
+      "original_paper": {
+        "epsilon": "End-game ball radius.",
+        "mu": "Distance threshold declaring the two trees close; changes tree-selection behaviour.",
+        "gamma": "Neighbour radius used to exchange other-tree arrival costs in the heuristic.",
+        "delta": "Exclusive configuration-ball radius used to reject nearby tree nodes.",
+        "reference": {
+          "path": "D:/Chanwo/TVT_Manuscript/research/BIAGT.txt",
+          "line": 524
+        }
+      },
+      "native_separation": {
+        "proximity_radius_R": "Multiplied by truck radius and used only for the close/selection condition, corresponding to mu.",
+        "connect_radius_R": "Independent analytic RS-connection eligibility radius in the exact-terminal adaptation.",
+        "heuristic_radius_R": "Other-tree heuristic-neighbour radius.",
+        "references": [
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 336
+          },
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 337
+          },
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 397
+          },
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 402
+          },
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 467
+          }
+        ],
+        "rationale": "Changing analytic connection range must not silently change the tree-selection proximity rule."
+      },
+      "observed_configurations": {
+        "native_settings": {
+          "path": "D:/Chanwo/ExternalComparison/config/native_settings.json",
+          "connect_radius_R": 1.3333333333333333,
+          "proximity_radius_R": 1.3333333333333333,
+          "heuristic_radius_R": 2
+        },
+        "tuning_b": {
+          "path": "D:/Chanwo/ExternalComparison/config/tuning_b.json",
+          "connect_radius_R": 8,
+          "proximity_radius_R": 1.3333333333333333,
+          "heuristic_radius_R": 4
+        },
+        "status": "Configuration snapshot for the audit; parameter tuning and final freezing are owned by the main task, not established by this document."
+      },
+      "scale_check": {
+        "metric": "sqrt(planar_distance^2 + (R * wrapped_heading_difference)^2)",
+        "case_root_metrics": [
+          {
+            "case": 1,
+            "metres": 102.18410201559554,
+            "over_R": 6.81227346770637
+          },
+          {
+            "case": 46,
+            "metres": 100.0994047636581,
+            "over_R": 6.67329365091054
+          },
+          {
+            "case": 100,
+            "metres": 60.05255389760587,
+            "over_R": 4.003503593173725
+          }
+        ],
+        "eligible_initial_root_connections": [
+          {
+            "connect_radius_R": 1.3333333333333333,
+            "tasks": 0
+          },
+          {
+            "connect_radius_R": 4,
+            "tasks": 25
+          },
+          {
+            "connect_radius_R": 6,
+            "tasks": 56
+          },
+          {
+            "connect_radius_R": 8,
+            "tasks": 96
+          }
+        ],
+        "interpretation": "These are read-only geometry eligibility counts computed from the unchanged 100 task inputs, not successful connections, solved tasks, or experiment results.",
+        "recommendation": "A global 4R/6R/8R sweep can examine analytic-connection scale while retaining the original tree and mode mechanism; do not tune by task id."
+      }
+    },
+    "mode_priority": {
+      "conclusion": "The paper does not require backward propagation of mode priority to ancestors.",
+      "specified_rule": "A fresh node inherits mode-priority initial values from its parent; the selected mode at the current node is updated from the generated feasible children. The chosen deterministic rule is min child F.",
+      "current_implementation": "Refresh n.priority from the parent for a fresh node; choose the lowest-priority untried mode; assign bestF to that mode; preserve the other mode and reinsert the node if a mode remains untried.",
+      "empty_children": "The paper's minimum-child rule assumes at least one feasible child. Retaining the prior finite priority while marking an empty selected mode tried is a reasonable defined handling.",
+      "recursive_wording": "The discussion's recursive wording refers to inherited/local updates along the tree. Algorithms 1-2 and the explicit update equations contain no ancestor-backpropagation step.",
+      "paper_references": [
+        {
+          "path": "D:/Chanwo/TVT_Manuscript/research/BIAGT.txt",
+          "line": 596
+        },
+        {
+          "path": "D:/Chanwo/TVT_Manuscript/research/BIAGT.txt",
+          "line": 639
+        },
+        {
+          "path": "D:/Chanwo/TVT_Manuscript/research/BIAGT.txt",
+          "line": 756
+        }
+      ],
+      "code_references": [
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+          "line": 424
+        },
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+          "line": 476
+        },
+        {
+          "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+          "line": 484
+        }
+      ],
+      "action": "No additional ancestor propagation is needed for this stated rule."
+    },
+    "checked_and_retained": [
+      {
+        "item": "Reverse-tree path reconstruction",
+        "finding": "Reverse control order and gear while preserving curvature sign. Constant-curvature primitive steering-change and gear-change magnitudes are symmetric under reversal; the fixed-tail gear interface was the identified missing term.",
+        "reference": {
+          "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+          "line": 414
+        }
+      },
+      {
+        "item": "Heuristic lower-bound pruning",
+        "finding": "Sorting nearby targets by Euclidean distance plus their g and stopping when that lower bound is no better than the current h is valid because Euclidean distance does not exceed RS path length.",
+        "reference": {
+          "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+          "line": 461
+        }
+      },
+      {
+        "item": "Nearest-node exclusion",
+        "finding": "Configuration-only delta-ball exclusion matches the paper's pose-node/exclusive-ball mechanism. It can affect finite-resolution quality but is not a missing gear/curvature-state porting fix.",
+        "references": [
+          {
+            "path": "D:/Chanwo/ExternalComparison/native/src/search.cpp",
+            "line": 435
+          },
+          {
+            "path": "D:/Chanwo/TVT_Manuscript/research/BIAGT.txt",
+            "line": 585
+          }
+        ]
+      }
+    ]
+  },
+  "source_line_policy": "Line numbers describe the inspected source snapshot; later edits may shift them. The sampling-source hash identifies the frozen implementation snapshot.",
+  "test_output": {
+    "checked": 320,
+    "failures": 0,
+    "interface_tests": [
+      {
+        "blocked": false,
+        "deadline_seconds": 0.3,
+        "method": "BiRRT-HC",
+        "reason": "success",
+        "returned_seconds": 0.2801421,
+        "search": {
+          "bridges": 180,
+          "deadline_reached": true,
+          "edge_checks": 387,
+          "endpoint_rejections": 21,
+          "nodes_goal": 95,
+          "nodes_start": 93,
+          "proposals": 214,
+          "rewires": 0,
+          "roadmap_edges": 0,
+          "steering_calls": 1186
+        },
+        "success": true,
+        "verified": true
+      },
+      {
+        "blocked": false,
+        "deadline_seconds": 0.3,
+        "method": "CC-PRM",
+        "reason": "success",
+        "returned_seconds": 0.2801744,
+        "search": {
+          "bridges": 0,
+          "deadline_reached": true,
+          "edge_checks": 1058,
+          "endpoint_rejections": 0,
+          "nodes_goal": 0,
+          "nodes_start": 42,
+          "proposals": 44,
+          "rewires": 0,
+          "roadmap_edges": 1033,
+          "steering_calls": 1058
+        },
+        "success": true,
+        "verified": true
+      },
+      {
+        "blocked": true,
+        "deadline_seconds": 0.7,
+        "method": "BiRRT-HC",
+        "reason": "success",
+        "returned_seconds": 0.680082,
+        "search": {
+          "bridges": 277,
+          "deadline_reached": true,
+          "edge_checks": 604,
+          "endpoint_rejections": 33,
+          "nodes_goal": 147,
+          "nodes_start": 144,
+          "proposals": 344,
+          "rewires": 0,
+          "roadmap_edges": 0,
+          "steering_calls": 2115
+        },
+        "success": true,
+        "verified": true
+      },
+      {
+        "blocked": true,
+        "deadline_seconds": 0.7,
+        "method": "CC-PRM",
+        "reason": "success",
+        "returned_seconds": 0.6802337,
+        "search": {
+          "bridges": 0,
+          "deadline_reached": true,
+          "edge_checks": 2321,
+          "endpoint_rejections": 2,
+          "nodes_goal": 0,
+          "nodes_start": 82,
+          "proposals": 95,
+          "rewires": 0,
+          "roadmap_edges": 2074,
+          "steering_calls": 2323
+        },
+        "success": true,
+        "verified": true
+      }
+    ],
+    "max_endpoint_curvature_error": 0.0,
+    "max_heading_error": 2.9094646189298464E-15,
+    "max_position_error": 1.3796244387938543E-13,
+    "max_reverse_position_error": 1.1560743346117796E-13,
+    "purpose": "geometry_interface_selftest_not_benchmark",
+    "rejected": 0
+  }
+}

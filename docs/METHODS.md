@@ -1,35 +1,47 @@
 # Planner mechanisms
 
-## Shared model and evaluator
+## Common task and evaluator
 
-All methods plan the rear-axle pose of the same kinematic truck against the fixed benchmark geometry. Each query starts and finishes stationary. The final approach is a zero-curvature reverse straight of at least the scene's prescribed length. The contour adds 0.5 m on all four sides of the physical 10.4 m by 4.9 m body. The common evaluation uses front/rear axle offsets 8.32/2.08 m, wheelbase 6.22 m, and minimum radius 15 m.
+Every planner uses the same rear-axle state, 10.4 m by 4.9 m body, 6.22 m wheelbase, 15 m minimum radius, and 0.5 m directional planning buffers. Start and goal are stationary. The terminal approach is a zero-curvature reverse straight with the scene's prescribed length. The common connector, sampled-footprint checker, deadline, and execution evaluator operate on complete trajectories.
 
-Curvature is piecewise linear in unsigned path distance. A continuous-curvature turn ramps from zero to its peak curvature, optionally follows a circle, and ramps to zero. Near zero heading change, sharpness decreases with the square root of heading-change magnitude; exact special roots are retained without rounding. Endpoint connectors solve a scalar tangent-heading closure and verify the integrated endpoint. A bounded Fresnel series evaluates small zero-initial-curvature ramps; general ramps use Gauss–Legendre quadrature. Straight and circular integrations are analytic.
+A path piece is a traveled length, initial/final steering curvature, and gear. Continuous-curvature turns ramp from zero curvature and back. Near-zero turns use a diminishing sharpness scale. Special tangent roots retain their values, and every connector undergoes an integrated endpoint check.
 
-Collision checking uses a spatial bounding-box hierarchy over occupied samples, early rejection on a coarse mesh, and the complete 0.04 m checking mesh. The between-sample motion bound is separate from the operational footprint margin. Exact-input collision results are memoized only within the current query. Final records receive a separate 0.02 m audit.
-
-The common speed profile observes speed, acceleration, braking, lateral acceleration, and steering-rate limits. Same-direction curvature jumps require a stop and stationary steering; gear changes require a stop as well. Simultaneous gear and steering actions use the maximum of their durations plus settling. Each internal event counts once even when both actions occur. Boundary rest states do not count as additional internal stops.
+The collision checker uses the supplied occupied samples and their workspace hull. A between-sample motion-cover allowance is separate from the body buffer. A 0.04 m planning check is followed by the recorded 0.02 m validation audit. The execution model limits speed, acceleration, braking, lateral acceleration, and steering rate. A direction change or retained same-direction curvature jump creates one internal stop. Concurrent steering and shifting use the larger duration plus settling time.
 
 ## BRS
 
-1. Reverse-only direct connectors are checked in length order. The first complete validated and time-parameterized result returns immediately.
-2. If direct reverse closure fails, a task-aligned layered DAG searches reverse-only connectors. Unknown edges initially use Euclidean lower bounds; a topological shortest-route recurrence requests only the necessary connector generation and collision checks. A fully validated route returns immediately. Optional refinement has a 0.2 s budget and retains the coarse incumbent unless complete execution cost improves.
-3. The heading difference orders the goal-side and start-side one-cusp constructions. Differences at most 135 degrees use II then III; larger differences use III then II. Both remain available. The solver broadens the designated fan radii and angular sampling only after the current level's constructions fail.
-4. Safe goal-side fans grow outward from the terminal approach and are executed in reverse. Safe start-side fans grow forward from the initial pose. Unresolved fans enter a priority queue with an admissible completion-length bound. A popped fan generates its connectors; complete entries use their actual weighted forward/reverse length. Only popped complete candidates require full feasibility and execution evaluation.
-5. The first complete candidate starts a bounded selection period inside that successful construction: at most 30 feasible candidates and 0.5 seconds after the first solution. The incumbent minimizes the complete execution cost among candidates actually evaluated. No further branch or sampling level is opened after success. All limits remain inside the same query deadline.
-6. If the local constructions fail, breadth-first prefixes use forward/reverse and left/right steering at lengths 4, 8, and 12 m. Curvature ramps to and from its maximum. Depth is at most two, the tested-state cap is 128, and the total cusp cap is three. Each accepted child restarts local planning with the original goal and shared deadline. Candidates are validated and timed with their retained prefix from the original start. The successful child transfers this complete incumbent directly to its parent.
+The absolute wrapped start–goal heading difference selects three entrance classes. All classes attempt reverse-only direct closure. If it fails, small angles (at most 45 degrees) permit 0.25 seconds of reverse-only continuous-curvature state expansion; medium angles (up to 135 degrees) permit 0.10 seconds; large angles proceed without that expansion. All allowances share the complete-query deadline.
 
-All state samples and candidate geometry are generated from the queried scene. The implementation does not consult recorded solutions, case labels, or a case-to-successful-branch lookup.
+Branch I fixes every moving primitive to reverse and every node interface to zero curvature. Its lengths are 4, 8, and 12 m, with peak-curvature fractions -1, -0.5, 0, 0.5, and 1. A weighted geometric distance and obstacle-aware grid estimate guide the pose queue. At the first successful closure, at most three feasible complete candidates are timed, and the lowest complete cost is returned.
 
-## Comparison strategies
+After Branch I fails, Branch II constructs goal-side reverse-entry fans and Branch III constructs start-side forward fans, in that order at each sampling level. Complete paths contain one local forward-to-reverse cusp. Geometric lower bounds order fan processing. A successful construction compares at most 30 feasible candidates within 0.5 seconds after its first solution and retains its lowest complete cost. It returns before opening another branch.
 
-- **HA**: continuous poses in 1 m / 5 degree / gear bins, 3 m circular primitives at five steering levels in both directions, obstacle-grid and analytic RS estimates, and an RS closure at the root and every ten expansions. Returns the first complete feasible trajectory.
-- **BIAGT**: static two-tree search with prioritized primitive modes, shared cost information, distance rejection, and RS bridges. It uses the stated pose metric, common primitives, and nearest cross-tree bridge candidates. Returns the first complete feasible trajectory. Moving-obstacle scheduling from the full cited framework is outside this static task.
-- **GHA-search**: generalized HA search front end with exchanged endpoint roles, zero heuristic, forward and reverse Dubins closures, a 150,000-node cap, and at most 100 complete feasible candidates under the common query deadline. It retains the minimum common J. Nonlinear optimization from C-MINLP is not part of this search-component comparison.
-- **CC-A***: conventional pose-bin search using the same continuous-curvature turn and endpoint connector as BRS. Its state key includes gear and cusp count. Primitives use lengths 4, 8, and 12 m with five steering levels. Direct CC closures and RS-proposed cusp configurations provide terminal connections. It selects the lowest J in its first successful closure batch. This is a shared-representation comparison, not a claimed reproduction of a separately published complete planner.
+When all local constructions fail, breadth-first prefixes use forward/reverse gear, left/right turns, and 4/8/12 m lengths. Depth, tested-state, and cusp caps are 2, 128, and 3. Each child recomputes its entrance class and invokes the same local solver, keeping the original goal and complete retained prefix in all checks and cost evaluation.
 
-Each implementation exposes its own stopping rule. All methods share the 10 s complete-query limit and executable-trajectory validity definition. Extended 500 s diagnostics use first-complete-solution return, are reported separately, and never replace main-comparison failures.
+The finite candidate sets and bounded search determine what is examined. Incumbent preservation concerns candidates actually evaluated; no continuous-space global-optimality or completeness claim is attached to these records.
 
-## Theoretical scope
+## External planners
 
-Ordered finite-catalogue selection minimizes its geometric ordering cost when all smaller feasible candidates are excluded by completed checks or valid lower bounds. Lazy DAG search gives a minimum over its fixed graph and finite connector lists when the minimizing route is completely validated before budgets expire. Incumbent-preserving selection cannot worsen the execution cost of the candidates it actually compares. Prefix coverage requires exhaustive finite expansion, nonbinding time/state caps, and continuation-equivalent merging. These statements do not establish continuous-space global optimality or resolution completeness for the bounded implementation.
+The base search is `hybrid A* search (HA*)`.
+
+- **`HA*`** (`HA`): pose search with Reeds–Shepp terminal connection and geometric search cost.
+- **`CC-A*`**: bidirectional-gear continuous-curvature pose search with a bounded complete-candidate improvement period.
+- **BIAGT**: bidirectional mode-prioritized tree search; the proximity threshold for tree scheduling and the analytic connection radius are separate.
+- **`RRT*-Connect`**: two rewiring sampling trees with Reeds–Shepp steering and bounded incumbent improvement.
+- **BiRRT-HC**: two sampling trees using hybrid-curvature steering, including the correct zero-curvature interfaces.
+- **CC-PRM**: a directed sampled roadmap with continuous-curvature connections and validated whole-path scoring.
+- **`HA*+CG`**: the shared `HA*` front end followed by nonlinear conjugate-gradient geometric refinement and curvature-constrained lifting.
+- **`HA*+LIOM`**: the same `HA*` front end followed by a spatial-domain iterative corridor/soft-dynamics optimization adaptation.
+- **C-MINLP**: generalized `HA*` search followed by spatial hard-dynamics constrained optimization with the chosen maneuver modes fixed.
+
+The two optimization adapters use exact piece integration, common terminal conditions, whole-body validation, and common output timing. They adapt the published strategies to the fixed benchmark task; source-specific formulations and implementation details are recorded in `results/evidence/implementation`.
+
+`HA*`, `HA*+CG`, and `HA*+LIOM` use identical shared `HA*` settings and identical per-task front-end paths in the recorded comparison. All task-wide settings are in `config/formal_settings.json`; scene IDs do not select parameters.
+
+## Nine internal ablations
+
+The configurations are uniform I–II–III, Branch I only, Branch II only, Branch III only, uniform I–III–II, layered Branch I, two entrance classes, first-feasible Branch I, and without prefixes. Their command arguments are in `config/ablations.json`. All three single-branch ablations disable prefixes and recursion. The layered module remains in the source solely for that declared ablation.
+
+## Sources
+
+Continuous-curvature steering follows Fraichard and Scheuer (2004), with the HC implementation from Banzhaf et al. (2017). The sampling and CG adapters reference [CommonParking](https://github.com/libai1943/CommonParking). LIOM references [ParkingMotionPlanningTITS21](https://github.com/libai1943/ParkingMotionPlanningTITS21), DOI 10.1109/TITS.2021.3109011. C-MINLP references [C-MINLP2023](https://github.com/libai1943/C-MINLP2023), DOI 10.1109/TIV.2022.3214777. Original code notices and applicable licenses are retained separately.

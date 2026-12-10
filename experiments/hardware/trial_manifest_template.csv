@@ -1,0 +1,1 @@
+trial_id,scene_id,method,repeat_index,source_commit,settings_sha256,scene_sha256,reference_path_file,tracking_log_file,planning_time_s,planning_success,physical_completion,failure_reason,execution_start_timestamp_s,execution_end_timestamp_s,additional_stops,video_url

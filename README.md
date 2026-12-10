@@ -1,61 +1,70 @@
 # MiningPocket
 
-Native C++ implementations and the 100-task benchmark for **BRS: Branching and Recursive Sampling for Motion Planning of Autonomous Mining Trucks in Narrow Unstructured Loading Pockets**.
+Code and reproducibility data for **BRS: Branching and Recursive Sampling for Motion Planning of Autonomous Mining Trucks in Narrow Unstructured Loading Pockets**.
 
-The repository contains BRS, Hybrid A* (HA), the static BIAGT search, the GHA search front end of C-MINLP, and a continuous-curvature A* comparison (CC-A*). Every planner uses the same vehicle, fixed scenes, collision checker, terminal reverse approach, speed parameterization, and execution-cost evaluator. The planner executable has no MATLAB, MATLAB Engine, MATLAB Runtime, or Navigation Toolbox dependency.
+The C++17 framework provides BRS, nine comparison planners, nine BRS ablations, the fixed Cases #1–#100, and a common trajectory evaluator. Planning does not require MATLAB, MATLAB Engine, MATLAB Runtime, or Navigation Toolbox.
+
+## Recorded study
+
+[results/publication/queries.jsonl](results/publication/queries.jsonl) is the authoritative 1,900-query dataset:
+
+- 100 BRS queries, used as the single reference throughout;
+- 900 queries for nine external planners;
+- 900 queries for nine internal ablations.
+
+Each query retains its success or failure, planning time, first complete feasible time, and diagnostics. Successful records include the complete piecewise-curvature path and its execution time, stops, cusps, and cost. There are no additional benchmark tasks or extended-time results in this dataset.
+
+The external planners are `hybrid A* search (HA*)`, `CC-A*`, BIAGT, `RRT*-Connect`, BiRRT-HC, CC-PRM, `HA*+CG`, `HA*+LIOM`, and C-MINLP. Machine keys remain `HA`, `HA+CG`, and `HA+LIOM`; [config/display_names.json](config/display_names.json) defines the display names.
+
+BRS solves all 100 tasks. The ten-method common-success set has 91 tasks. Quality comparisons use that common set, while success rates and absolute planning-time statistics use all 100 attempts. Best-result counts are computed per task among successful methods, including ties. These are best tested results, not certificates of global optimality.
+
+## Verify the supplied records without running planners
+
+Python 3 and its standard library are sufficient:
+
+```text
+python tools/verify_release.py
+python tools/recompute_metrics.py
+```
+
+The first command checks file hashes, the 1,900-record composition, source/input identity, deadline accounting, single-branch ablation semantics, and common `HA*` front ends. The second recomputes comparison and paired-ablation summaries from the authoritative records. Neither launches a planner. The archived finer-mesh trajectory validation is in [results/evidence](results/evidence).
 
 ## Build
 
-A C++17 compiler and CMake 3.18 or later are sufficient. JSON support and the analytic Reeds–Shepp implementation are included. The build unpacks `benchmark/cases.zip` once into 100 JSON scene files, preserving their recorded byte hashes.
+The complete measured framework targets 64-bit Windows. Use a C++17 compiler and CMake 3.18 or later; the recorded optimized build used LLVM-MinGW Clang with `-std=c++17 -O3 -DNDEBUG -static`. JSON and HC/CC steering sources are bundled.
 
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release
-ctest --test-dir build -C Release --output-on-failure
+```text
+cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release
+cmake --build native/build --config Release
 ```
 
-The executable is `build/miningpocket` on a single-configuration Unix build and usually `build/Release/miningpocket.exe` with Visual Studio. The Windows measurement build uses LLVM-MinGW Clang, `-std=c++17 -O3 -DNDEBUG -static`, and one computational thread. `tools/build.ps1 -Compiler <path-to-clang++.exe>` builds the same single executable directly.
+For a single-configuration MinGW build the program is `native/build/comparison.exe`. No experiment is run by building.
 
-## Run one task or all 100
+`HA*+LIOM` and C-MINLP additionally require an appropriately licensed native Ipopt C-ABI runtime. The recorded solver uses MA27. Those DLLs are not distributed here. Place a compatible runtime in `native/runtime/ipopt`, or create a local settings file with `tools/configure_ipopt.py`. Read [dependency and build requirements](docs/DEPENDENCIES.md) before running optimization methods. The planner sources use the Windows loader directly.
 
-Run from the repository root, replacing the executable path for your build:
+## Run a query
 
-```sh
-build/miningpocket run . --case 30 --method BRS --out case30.jsonl
-build/miningpocket run . --all --method BRS --out brs100.jsonl
-build/miningpocket run . --case 3 --method "CC-A*"
+Run from the repository root:
+
+```text
+native/build/comparison.exe run . --case 30 --method BRS --settings config/formal_settings.json
+native/build/comparison.exe run . --case 3 --method HA --settings config/formal_settings.json
+native/build/comparison.exe run . --case 3 --method BRS --configuration only_I --no-prefix --settings config/formal_settings.json
 ```
 
-Method names are `BRS`, `HA`, `BIAGT`, `GHA`, and `CC-A*`. The parameters in `benchmark/parameters.json` apply to every query. Cases #1–#100 are the complete benchmark; no subset is needed.
+The shared wall-clock limit is 10 seconds, with a 0.2-second return reserve. Query timing includes map indexing, search, collision checking, and time parameterization; process startup, scene-file reading, serialization, and plotting are outside it. All methods use the same physical truck, buffered contour, terminal reverse approach, and execution model.
 
-The default query limit is 10 seconds. It covers map indexing, candidate construction, search, collision checks, time parameterization, and return preparation. Input file loading and JSON serialization are outside that interval. A shared deadline with a 0.2-second return reserve interrupts long operations. A completed incumbent is retained when further bounded selection is interrupted. Calls returned after the deadline are failures.
+To create a separate study, install Python `psutil`, then use `tools/run_study.py --exe ... --destination ...`. Its default schedule runs 1,900 queries sequentially, with one BRS reference and cyclic method order. The optional `--study external` and `--study ablation` each run 1,000 queries, including their BRS reference. It refuses to overwrite an existing output. All three single-branch ablations disable prefixes and recursion explicitly. The supplied records remain untouched.
 
-Branch I returns its first complete feasible reverse-only trajectory. A successful one-cusp construction can evaluate up to 30 feasible candidates within 0.5 seconds after its first complete solution. It retains the lowest complete-trajectory cost among those candidates and returns without opening another branch. Prefix invocations retain the original start for complete-path validation and scoring. `--first-only` disables subsequent candidate improvement for first-solution diagnostics. `--refine` enables the optional bounded graph-refinement component; the default leaves Branch I immediate-return.
+## Layout
 
-## Experiments and validation
+- `native/`: complete C++ planning, curve, collision, and timing implementation.
+- `benchmark/`: original 100 JSON tasks, shared parameters, and input provenance.
+- `config/`: frozen external settings, nine ablation definitions, and display names.
+- `results/publication/`: authoritative records and numerical paper summaries.
+- `results/evidence/`: original measured batches, validation, process logs, and frozen metadata.
+- `repro/`: minimal source overlay for reconstructing the measured ablation executable.
+- `tools/`: verification, aggregation, source reconstruction, and optional fresh-study runner.
+- `experiments/hardware/`: hardware-experiment preparation; no field measurements are included.
 
-`tools/run_study.py` runs methods sequentially, rotating their order over the 100 tasks. It requires Python 3 and `psutil` for orchestration and process monitoring only. Planning and evaluation remain native C++.
-
-```sh
-python tools/run_study.py comparison --exe build/miningpocket --cpu 2
-python tools/run_study.py components --exe build/miningpocket --cpu 2
-python tools/run_study.py selection --exe build/miningpocket --cpu 2
-python tools/run_diagnostics.py --exe build/miningpocket --cpu 2
-build/miningpocket validate-results . --out results/comparison100.jsonl
-build/miningpocket parity . --out parity.json
-build/miningpocket selftest .
-```
-
-Choose a logical CPU that belongs to a performance core on the measurement machine. All planners must use the same affinity, optimized build, thread setting, and background conditions. Avoid concurrent experiments, compilation, or plotting while collecting times. Omitting `--cpu` preserves the operating system's affinity setting. Hardware, compiler/build metadata, source hashes, executable hash, and sampled process load accompany each study.
-
-The main comparison always uses the 10-second deadline. `run_diagnostics.py` reruns only task–method pairs that failed the main comparison, with a 500-second limit and immediate return after the first complete feasible trajectory. These diagnostics never change the main success counts. A timeout is retained as a failure.
-
-`validate-results` rechecks successful trajectories at 0.02 m spacing and recomputes endpoint, reverse-approach, curvature, dynamic, execution-time, and cost conditions. `parity` checks 500 fixed geometry/evaluation fixtures; `selftest` checks analytic connectors, small-angle handling, and execution constraints. The reference trajectories are validation fixtures, not cached planner answers.
-
-## Results and interpretation
-
-`results/comparison100.jsonl` contains one record per task and method (500 records). Each record includes success, failure reason, first complete feasible time, final planning time, stage timings, candidate counts, and—on success—the complete geometric path, predicted execution time, additional stops, cusps, and cost. `results/components100.jsonl` and `results/selection100.jsonl` report the stated component studies on the same 100 tasks. `results/diagnostic100.jsonl` contains separate extended first-solution diagnostics.
-
-The common cost is `J = execution_seconds + stop_penalty * extra_stops`; the experimental stop penalty is 10 seconds per additional internal stop. Actual stationary steering, gear-change, and settling durations are already included in execution time. The additional penalty is an operational preference, not an extra physical wait. Quality and relative-runtime averages use the common-success task intersection. Absolute planning-time means and success rates use all 100 attempts, including failures. A best-result label means the best validated result among the tested methods for that task.
-
-See [task and result definitions](docs/DATA_FORMAT.md), [method details](docs/METHODS.md), and [third-party notices](THIRD_PARTY_NOTICES.md). The reading PDF and the complete manuscript/figure-source archive are in `paper/`.
+[Planner mechanisms](docs/METHODS.md), [task/result format](docs/DATA_FORMAT.md), and [record provenance](docs/RESULTS.md) describe the artifact. [Third-party notices](THIRD_PARTY_NOTICES.md) preserve component licenses and attribution. No new blanket license is assigned to the authors' remaining code or benchmark.

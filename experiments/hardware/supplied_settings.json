@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "status": "laboratory setup supplied; physical trials and measured results pending",
+  "source_document": "参数配置材料.docx",
+  "source_sha256": "774869f74d4e7234239c37df0096bebe4e930e5a6cc9e24312af9a93c400c512",
+  "purpose": "Documentation of the physical platform; not a runnable planner configuration.",
+  "units": "SI, radians unless explicitly stated",
+  "arena": {
+    "surface": "level indoor grey rubber-like floor",
+    "x_limits_m": [
+      0,
+      2.5
+    ],
+    "y_limits_m": [
+      0,
+      4.5
+    ],
+    "area_m2": 11.25
+  },
+  "vehicle": {
+    "model": "four-wheel Ackermann mobile robot",
+    "body_length_m": 0.211,
+    "body_width_m": 0.191,
+    "body_height_m": 0.065,
+    "wheelbase_m": 0.143,
+    "front_overhang_m": 0.036,
+    "rear_overhang_m": 0.032,
+    "rear_axle_to_front_m": 0.179,
+    "rear_axle_to_rear_m": 0.032,
+    "half_width_m": 0.0955,
+    "tire_diameter_m": 0.06345,
+    "tire_width_m": 0.0195,
+    "equipment": [
+      "drive motor",
+      "front steering servo",
+      "encoders",
+      "OLED status display",
+      "rechargeable lithium battery"
+    ]
+  },
+  "obstacles": {
+    "type": "movable square boxes",
+    "model_length_m": 0.17,
+    "model_width_m": 0.17,
+    "markers_per_box": 4,
+    "marker_layout": "one at top-face geometric center, three asymmetrically placed; distinct patterns identify rigid bodies",
+    "rigid_body_origin": "top-face geometric center",
+    "rigid_body_axes": "aligned with box edges"
+  },
+  "planning_reference_limits": {
+    "forward_speed_m_s": 0.25,
+    "reverse_speed_m_s": 0.2,
+    "signed_speed_range_m_s": [
+      -0.2,
+      0.25
+    ],
+    "signed_acceleration_range_m_s2": [
+      -0.1,
+      0.1
+    ],
+    "steering_angle_range_rad": [
+      -0.3491,
+      0.3491
+    ],
+    "steering_rate_range_rad_s": [
+      -0.3,
+      0.3
+    ],
+    "maximum_curvature_approx_m_inv": 2.5453,
+    "minimum_radius_approx_m": 0.3929
+  },
+  "host": {
+    "cpu": "AMD Ryzen 9 8945HX",
+    "physical_cores": 16,
+    "logical_threads": 32,
+    "ram_gb": 32,
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "host_os": "Windows 11 64-bit",
+    "execution_os": "Ubuntu 20.04.6 LTS",
+    "ubuntu_deployment_mode": null,
+    "middleware": "ROS Noetic",
+    "language": "C++",
+    "gcc": "9.4.0",
+    "cmake": "3.16.3",
+    "casadi": "3.8.1+",
+    "ipopt": "3.14.20",
+    "visualization": "RViz",
+    "solver_note": "Reported lab environment; solver use by a particular physical trial must be recorded."
+  },
+  "localization": {
+    "vendor": "NOKOV",
+    "camera_count": 10,
+    "camera_type": "infrared optical motion capture",
+    "network": "RJ45 to PoE switch",
+    "server_software": "NOKOV XINGYING",
+    "protocol": "VRPN",
+    "port": 3883,
+    "client_update_hz": 100
+  },
+  "communication": {
+    "radio": "CC2530",
+    "protocol": "ZigBee",
+    "host_interface": "USB-TTL",
+    "vehicle_interface": "UART",
+    "default_linux_serial_device": "/dev/ttyUSB0",
+    "baud_bit_s": 57600
+  },
+  "onboard": {
+    "board": "Arduino Uno R3",
+    "mcu": "ATmega328P",
+    "architecture": "8-bit AVR",
+    "clock_mhz": 16,
+    "flash_kb": 32,
+    "sram_kb": 2,
+    "eeprom_kb": 1,
+    "control_period_s": 0.01,
+    "control_hz": 100,
+    "functions": [
+      "wireless command reception and decoding",
+      "encoder acquisition",
+      "motor speed feedback control",
+      "steering servo drive",
+      "status display"
+    ]
+  },
+  "tracking": {
+    "host_control_period_s": 0.1,
+    "host_control_hz": 10,
+    "common_timer": true,
+    "lateral": {
+      "method": "pure pursuit",
+      "base_lookahead_min_m": 0.1,
+      "base_lookahead_max_m": 0.15,
+      "speed_coefficient_s": 0.8,
+      "lookahead_scale": 1.2,
+      "effective_lookahead_range_m": [
+        0.12,
+        0.18
+      ],
+      "steering_angle_max_rad": 0.6,
+      "steering_rate_max_rad_s": 0.45,
+      "terminal_virtual_lookahead_extension_max_m": 0.12,
+      "formula_note": "The document gives limits and coefficients, not the exact clamp/scale ordering; the deployed formula must accompany the controller source."
+    },
+    "longitudinal": {
+      "method": "reference-speed feedforward and longitudinal-position-error proportional-integral feedback",
+      "feedforward_gain": 1.0,
+      "proportional_gain": 2.5,
+      "integral_gain": 0.15,
+      "position_error_integral_bound_m_s": 0.15,
+      "forward_speed_max_m_s": 0.26,
+      "reverse_speed_max_m_s": 0.21,
+      "speedup_acceleration_max_m_s2": 0.15,
+      "braking_magnitude_max_m_s2": 0.25,
+      "minimum_effective_motion_speed_m_s": 0.03
+    },
+    "limit_note": "Controller command limits differ from reference-trajectory limits. Preserve and report both; measured limit compliance must be assessed from trial data."
+  },
+  "protection": {
+    "vehicle_pose_timeout_s": 0.25,
+    "obstacle_pose_timeout_s": 0.5,
+    "position_jump_threshold_m": 0.5,
+    "lateral_error_limit_m": 0.25,
+    "heading_error_limit_rad": 1.05,
+    "current_segment_projection_distance_limit_m": 0.3,
+    "command_monitor_period_s": 0.05,
+    "command_monitor_hz": 20,
+    "command_timeout_s": 0.3,
+    "command_fault_actions": "zero-speed and zero-steering command on timeout, non-finite command, or emergency stop",
+    "wireless_loss_onboard_failsafe_verified": null,
+    "command_protection_scope": "host-side monitor; onboard wireless-loss stop is not established by this document",
+    "startup_timeout_s": 3,
+    "stagnation_window_s": 4,
+    "minimum_progress_m": 0.01,
+    "task_timeout_reference_time_multiplier": 2,
+    "task_timeout_extra_s": 15
+  },
+  "to_complete_before_physical_trials": {
+    "actual_scene_geometries_and_poses": null,
+    "motion_capture_to_rear_axle_transform": null,
+    "planning_buffers_front_rear_left_right_m": null,
+    "required_final_reverse_straight_m": null,
+    "path_and_timing_sampling_m": null,
+    "lateral_acceleration_limit_m_s2": null,
+    "gear_and_stationary_steering_execution_protocol": null,
+    "shift_and_settling_times_s": null,
+    "physical_terminal_acceptance_tolerances": null,
+    "steering_calibration_and_feedback_sensor": null,
+    "hardware_specific_planner_search_settings": null,
+    "physical_trial_repetitions": null,
+    "video_url": null
+  }
+}
