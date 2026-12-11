@@ -1,0 +1,6736 @@
+{
+  "schema": 1,
+  "records_file": "results/publication/queries.jsonl",
+  "records_sha256": "0d9497ffccea79963f35c7d358fa75ce3c5ccf6357fd18ae971485f0ccfac4b9",
+  "record_hash_scope": "SHA256 of the original UTF-8 JSON record excluding its line terminator",
+  "record_selection": {
+    "method": "BRS",
+    "configuration": "full",
+    "cases": [
+      1,
+      100
+    ],
+    "count": 100
+  },
+  "cost_definition": "J = execution_seconds + 10 * extra_stops; same values as README case tables",
+  "layout": {
+    "rows": 25,
+    "columns": 4,
+    "order": "Case #1 through Case #100, row major"
+  },
+  "font": "Times New Roman",
+  "image_size_pixels": [
+    880,
+    880
+  ],
+  "rendering": "Archived path replay only; no planner, time profile, or new experiment is run.",
+  "map_display": "Boundary is an unordered occupied-point set, drawn as points. Its convex hull is the recorded workspace limit; only the hull exterior is tinted. Parked bodies are rectangles. No unrecorded solid obstacle interiors are inferred.",
+  "trajectory_display": "All paths are blue: solid forward, dashed reverse. Red squares indicate gear changes. Pale footprints use the original physical truck dimensions. Arrows point toward the vehicle front. S/G label start/goal; their dotted contours show the original 0.5 m margin.",
+  "coordinate_display": "Rigid translation and rotation applied together to all scene and vehicle elements; no scaling. Distant unused parts of each map are cropped.",
+  "optimality_scope": "Recorded BRS feasible trajectories, not a global-optimality claim.",
+  "max_endpoint_error_m": 2.937335368997303e-11,
+  "max_endpoint_heading_error_rad": 1.133107779529596e-15,
+  "max_cost_formula_residual": 0.0,
+  "cases": [
+    {
+      "case": 1,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 79.72273598255983,
+      "execution_seconds": 79.72273598255983,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "a8e083a7d68c716dfb27b6ad0b0d305d7123ca7037a474f29bca1815717b335f",
+      "input_file": "benchmark/case_001.json",
+      "input_sha256": "c2ef836042f08896950914c6e4e3a4083389d17b97da96c3714a86b9d5c1babe",
+      "image": "docs/gallery/brs100/case_001.png",
+      "image_sha256": "db31908d78c81ebdf341381377df6aa4d0bc7508d5699a3c835d7ea75c8019f6",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.3477969227132147e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          15.940459835200265,
+          110.68442010330863,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -81.52429685249568,
+          76.54363550334872,
+          -2.1816615649929125
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5307274153917776
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5735764363510463,
+            -0.8191520442889917,
+            0.0
+          ],
+          [
+            0.8191520442889917,
+            0.5735764363510463,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.959931088596881,
+        "display_limits_xyxy_m": [
+          -99.25403536354084,
+          -16.787089372525912,
+          14.059758573277591,
+          96.52670456429252
+        ]
+      }
+    },
+    {
+      "case": 2,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 79.10956884649582,
+      "execution_seconds": 69.10956884649582,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "c39857fa813da75a5ba9ab5109296f86b8577b7f0cc889893c7950f09c186529",
+      "input_file": "benchmark/case_002.json",
+      "input_sha256": "eb89e1c7d3aeabdc475a098b44946d547908d10a3205606a87c9631c27b5a574",
+      "image": "docs/gallery/brs100/case_002.png",
+      "image_sha256": "30bf5225022ac277427da73765ac2432f5099bfc56493a16ec40e7366a5a6d49",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.144607908415563e-11,
+      "path_endpoint_heading_error_rad": 4.440892098500626e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -3.6640010805386822,
+          99.79997550259367,
+          -1.1419187343196644
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -70.743100380035,
+          70.49023877712982,
+          -0.39142715596210276
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.321287905152458
+        ],
+        "world_to_display_3x3": [
+          [
+            0.7313537016191706,
+            -0.6819983600624985,
+            0.0
+          ],
+          [
+            0.6819983600624985,
+            0.7313537016191706,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.7504915783575616,
+        "display_limits_xyxy_m": [
+          -83.11135165915852,
+          -15.056962013368743,
+          13.589313306049796,
+          81.64370295183957
+        ]
+      }
+    },
+    {
+      "case": 3,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 28.23937250693133,
+      "execution_seconds": 28.23937250693133,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "db35ee4c7764bcff6ab7e9ac806e6ff4839d9d1034265bfb0c77225506557f68",
+      "input_file": "benchmark/case_003.json",
+      "input_sha256": "7aacf90265e4621a4d41d01f90837fbc9c438837eef1ea37fc84d1e0e0788659",
+      "image": "docs/gallery/brs100/case_003.png",
+      "image_sha256": "c2f91269d72e257abfd9b2ed1c8eac4b1f6ed3f72c605496ff33bf27c5f4f0a6",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.9775902426480777e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          4.317359790906854,
+          44.94355407764005,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -30.51069207660278,
+          33.28153118023002,
+          2.670353755551324
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.4085543677521746
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6691306063588583,
+            -0.7431448254773941,
+            0.0
+          ],
+          [
+            0.7431448254773941,
+            0.6691306063588583,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.837758040957278,
+        "display_limits_xyxy_m": [
+          -46.82511174476911,
+          -10.918634199564167,
+          11.007719089083565,
+          46.91419663428851
+        ]
+      }
+    },
+    {
+      "case": 4,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 65.82164668236544,
+      "execution_seconds": 55.82164668236545,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "8ae9a165fa0a155fb639b4c9f11a5ddea49640140e8b62fa3a2f4a00925fb7e8",
+      "input_file": "benchmark/case_004.json",
+      "input_sha256": "7f8af0bd7ca8900f050c7dc1e4afb24e54bf0de49d67743ebbe3a897b7b14e86",
+      "image": "docs/gallery/brs100/case_004.png",
+      "image_sha256": "cc02e96e704fafff8c84419069db8f1fcb6cf479869ce0df3797bd68a01d7b3b",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.2102008876449814e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          5.330235915515475,
+          50.25504805940224,
+          -1.1662754730173106
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -42.357699227312814,
+          27.564589359110414,
+          -0.066718044260883
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.670353755551324
+        ],
+        "world_to_display_3x3": [
+          [
+            0.4539904997395468,
+            -0.8910065241883678,
+            0.0
+          ],
+          [
+            0.8910065241883678,
+            0.4539904997395468,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -1.0995574287564276,
+        "display_limits_xyxy_m": [
+          -52.60612630451027,
+          -11.377088662685747,
+          11.115563680842016,
+          52.34460132266654
+        ]
+      }
+    },
+    {
+      "case": 5,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 66.46917469563911,
+      "execution_seconds": 56.46917469563911,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "cb85dc7310d4d8814d1179803be82cd7e2c5e30b860a0721f864727735ab7c4a",
+      "input_file": "benchmark/case_005.json",
+      "input_sha256": "4903aa73cf0ec83814008a5634cd7084682d2bfdd41f4ee70c3cd69a17aec5ab",
+      "image": "docs/gallery/brs100/case_005.png",
+      "image_sha256": "61b257a2c92f86573d00b1b0bb3cc5afef5bf23362ecf7b4cc2746d539dc7ebe",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.561925667278521e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          12.304774645782189,
+          50.5516037827015,
+          -1.16405013561044
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -38.24795577261474,
+          35.269902229845094,
+          -0.09939929189389907
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.6354471705114375
+        ],
+        "world_to_display_3x3": [
+          [
+            0.4848096202463371,
+            -0.8746197071393957,
+            0.0
+          ],
+          [
+            0.8746197071393957,
+            0.4848096202463371,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -1.064650843716541,
+        "display_limits_xyxy_m": [
+          -48.434085310739206,
+          -10.950248932192782,
+          11.012826464290256,
+          48.496662842836685
+        ]
+      }
+    },
+    {
+      "case": 6,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 68.17785007359615,
+      "execution_seconds": 58.177850073596154,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "4b81d59aac0976de9bef452d4b6695051a1a20169de0a7c8ac10f2b16b0ccc1b",
+      "input_file": "benchmark/case_006.json",
+      "input_sha256": "fd9497c773f538b9c904cc91c3d646626101fa89c4c9abb0a9adf705713329f6",
+      "image": "docs/gallery/brs100/case_006.png",
+      "image_sha256": "629b324cb83611c180e78c7b4062b41894c34c7435e9a1009b73176260d829ef",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 4.838248183489816e-13,
+      "path_endpoint_heading_error_rad": 4.440892098500626e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          3.063290946330124,
+          49.919163645617836,
+          -1.5338582824754978
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -39.134353445002105,
+          31.14175703041646,
+          -0.5739271938786168
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5307274153917776
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5735764363510463,
+            -0.8191520442889917,
+            0.0
+          ],
+          [
+            0.8191520442889917,
+            0.5735764363510463,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.959931088596881,
+        "display_limits_xyxy_m": [
+          -50.241556400833964,
+          -11.223391392595754,
+          11.144389723302972,
+          50.16255473154118
+        ]
+      }
+    },
+    {
+      "case": 7,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 51.221347930461235,
+      "execution_seconds": 51.221347930461235,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "e702f5922a45077b55439623b9ad30e4fa7aee0454b49a497b08f6f85d11d223",
+      "input_file": "benchmark/case_007.json",
+      "input_sha256": "ff13999465f24fdc86792dd0b3ebd92ee3bf3fe8270f397d5cf7d5319d675214",
+      "image": "docs/gallery/brs100/case_007.png",
+      "image_sha256": "e13f4b079556273e52230f237a51bbb3a32268dd66c1293a2bbc24bc4254831b",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 9.138112897932672e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          1.1669572124578664,
+          93.8872137952622,
+          1.5707963267948966
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -66.72617303023479,
+          66.05897771016554,
+          2.373647782712288
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.373647782712288
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6946583704589975,
+            -0.719339800338651,
+            0.0
+          ],
+          [
+            0.719339800338651,
+            0.6946583704589975,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.8028514559173914,
+        "display_limits_xyxy_m": [
+          -84.00076433436209,
+          -15.077286743559654,
+          12.785910950014134,
+          81.70938854081658
+        ]
+      }
+    },
+    {
+      "case": 8,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 73.55715699858641,
+      "execution_seconds": 63.55715699858641,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "36a688b25ef09ca087ec74a9f20cafa02d67ec5317326cdde6852fe47c128a9b",
+      "input_file": "benchmark/case_008.json",
+      "input_sha256": "8afa75f276551326b0f8176047062c342917c7ee9e9bdd9fec39253b79270eb7",
+      "image": "docs/gallery/brs100/case_008.png",
+      "image_sha256": "ba64f182cbe51999dbfd42caeba479c4372e6bdaf7889f84e4d34d16580c8d16",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 3.160259098997176e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -3.523288112634553,
+          79.98218005458288,
+          -1.7524366963115325
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -56.136837967396815,
+          57.08080332678039,
+          -1.019398410473914
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.303834612632515
+        ],
+        "world_to_display_3x3": [
+          [
+            0.7431448254773941,
+            -0.6691306063588583,
+            0.0
+          ],
+          [
+            0.6691306063588583,
+            0.7431448254773941,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.7330382858376185,
+        "display_limits_xyxy_m": [
+          -68.62176687719582,
+          -13.337063308594214,
+          12.53916724377396,
+          67.82387081237557
+        ]
+      }
+    },
+    {
+      "case": 9,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 46.584795948567134,
+      "execution_seconds": 46.584795948567134,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "824cec3395440a232ce748b32e0ea1f6e3a1fdd1c595448c6d4fc6d409b52bed",
+      "input_file": "benchmark/case_009.json",
+      "input_sha256": "b37797bc998a95291990d5ef260b1f705b03e2b3ce0517c4643cc17f9de97d51",
+      "image": "docs/gallery/brs100/case_009.png",
+      "image_sha256": "00827e51eca79df200eb3b66bd2d6b51e162c76ac613f23923d951b8e9a016e1",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.1150188445310392e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          10.273334949210302,
+          49.850740810777566,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -36.21308987515089,
+          35.766603026513906,
+          0.9948376736367677
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5656340004316642
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5446390350150272,
+            -0.8386705679454239,
+            0.0
+          ],
+          [
+            0.8386705679454239,
+            0.5446390350150272,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9948376736367677,
+        "display_limits_xyxy_m": [
+          -51.99139446506055,
+          -11.397200022761528,
+          11.176168146787841,
+          51.77036258908687
+        ]
+      }
+    },
+    {
+      "case": 10,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 64.4813217930394,
+      "execution_seconds": 54.481321793039406,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "III-fan",
+      "record_sha256": "99fdb79f5f917b6c4b6a96293332849213ab43e11a7b591c4c089b460dc7743a",
+      "input_file": "benchmark/case_010.json",
+      "input_sha256": "0c767fd3e089b39e845beb690e51b0624415cf8e100321550f5ae5d2ba20944d",
+      "image": "docs/gallery/brs100/case_010.png",
+      "image_sha256": "b2adaf8edfc05c85b51ec89411571e9bde43f0a51cea55e348bee086a7a31d36",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.1973836041315322e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -19.097388816147685,
+          46.139005164722946,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -45.78835800032296,
+          19.92346176796878,
+          0.7679448708775047
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.3387411976724013
+        ],
+        "world_to_display_3x3": [
+          [
+            0.7193398003386513,
+            -0.694658370458997,
+            0.0
+          ],
+          [
+            0.694658370458997,
+            0.7193398003386513,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.7679448708775047,
+        "display_limits_xyxy_m": [
+          -57.360953000407726,
+          -12.041854605893615,
+          11.58172712914024,
+          56.90082552365435
+        ]
+      }
+    },
+    {
+      "case": 11,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 39.270857021216145,
+      "execution_seconds": 39.270857021216145,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "b3a4767b958064e73ac80a010124e83a191c8b1f1226f7ebb8d91f542c4359c7",
+      "input_file": "benchmark/case_011.json",
+      "input_sha256": "12b6d85fcbbf680e77a36fd9238aee7571a6ea62975df2778e7b9cf7d14a0da7",
+      "image": "docs/gallery/brs100/case_011.png",
+      "image_sha256": "7baabfe3f5346a506613f7b0262146ac4f92a127b95b5b23a6cf1340eb91dc0e",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.1314280394979645e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          11.28478580525244,
+          44.97401549427693,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -30.974776493943597,
+          34.50466173577314,
+          2.8099800957108707
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.548180707911721
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5591929034707468,
+            -0.8290375725550417,
+            0.0
+          ],
+          [
+            0.8290375725550417,
+            0.5591929034707468,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9773843811168246,
+        "display_limits_xyxy_m": [
+          -47.27467638637818,
+          -10.893069131348767,
+          10.78853600243071,
+          47.170143257460126
+        ]
+      }
+    },
+    {
+      "case": 12,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 63.23277251127965,
+      "execution_seconds": 63.23277251127965,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "8f1132c264c6ebf381ffb66386671c16cc346a583263250235c25a432503678b",
+      "input_file": "benchmark/case_012.json",
+      "input_sha256": "fca6b51718dfc317fb49dd4922e246e9294e01fa6107f64348153472d023078a",
+      "image": "docs/gallery/brs100/case_012.png",
+      "image_sha256": "524e41754cb707cde8a55f092aff4f2585647f19ad41e94e6682dcc5728ac8ca",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 8.08908155112151e-12,
+      "path_endpoint_heading_error_rad": 6.432490598706546e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -1.884552361311556,
+          65.01442981335717,
+          -2.014239279903991
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -55.55208955571617,
+          33.82887771641501,
+          -1.0194016062672233
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5656340004316642
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5446390350150272,
+            -0.8386705679454239,
+            0.0
+          ],
+          [
+            0.8386705679454239,
+            0.5446390350150272,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9948376736367677,
+        "display_limits_xyxy_m": [
+          -73.09007462443878,
+          -13.807918215623921,
+          12.577524454125289,
+          71.85968086294015
+        ]
+      }
+    },
+    {
+      "case": 13,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 84.99244130964829,
+      "execution_seconds": 84.99244130964829,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "a4d5d17019cd2f1e2607e47f5f6269abfe8be78234d7637dbdd7b30b3ff04833",
+      "input_file": "benchmark/case_013.json",
+      "input_sha256": "bbf1b4c5b007d6dc3c944d86e8d71c6aadb503473c3e6337b8c9526c3d1ba205",
+      "image": "docs/gallery/brs100/case_013.png",
+      "image_sha256": "4729d610433f062138ebcb9a6c5166e1e25996969d88ae0f5760e2390254b4da",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.200477458832086e-12,
+      "path_endpoint_heading_error_rad": 1.133107779529596e-15,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          1.2572406823561693,
+          96.40458798553205,
+          -1.496184939379128
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -77.25396248433923,
+          57.682324149273576,
+          -0.5537071433021901
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5132741228718345
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5877852522924731,
+            -0.8090169943749475,
+            0.0
+          ],
+          [
+            0.8090169943749475,
+            0.5877852522924731,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9424777960769379,
+        "display_limits_xyxy_m": [
+          -102.68038217555966,
+          -17.16051939950043,
+          13.844231895228681,
+          99.36409467128792
+        ]
+      }
+    },
+    {
+      "case": 14,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 29.31014949206136,
+      "execution_seconds": 29.31014949206136,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "6f9c16c1dd685f11bcd700f1fae1502cbfefc65d02a1b37610e10a0713a03f70",
+      "input_file": "benchmark/case_014.json",
+      "input_sha256": "45401dda34af63c32334aa9a0e41448be0abfe7ccdcede2338b176f1cb776f96",
+      "image": "docs/gallery/brs100/case_014.png",
+      "image_sha256": "bcfb420ca2fee35a799130fe8f7d95b90623bec217aa168829a43e73ce35988f",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.7922817957867686e-12,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          9.513036676558876,
+          44.33429228025866,
+          1.3089969389957472
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -32.55647076645032,
+          31.561108187676535,
+          2.3212879051524586
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5830872929516078
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5299192642332049,
+            -0.8480480961564261,
+            0.0
+          ],
+          [
+            0.8480480961564261,
+            0.5299192642332049,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -1.0122909661567112,
+        "display_limits_xyxy_m": [
+          -47.72918972197811,
+          -11.162903113395387,
+          10.751225917571531,
+          47.31751252615425
+        ]
+      }
+    },
+    {
+      "case": 15,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 61.09684910434973,
+      "execution_seconds": 61.09684910434973,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "535a0930dfc5d432e27d769d6d049a6c53c1d1452be7a433684133b8c5067088",
+      "input_file": "benchmark/case_015.json",
+      "input_sha256": "178a6d322982708a08cb1e52c2cff010af02a0853bbbc632947f395505157186",
+      "image": "docs/gallery/brs100/case_015.png",
+      "image_sha256": "b6df76ec476bee2758344e9bca560d9c4e76e161e36f7b199e339362cddf02ca",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 6.8912994681387125e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -5.418158536579327,
+          94.4234816676808,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          69.97106979573432,
+          63.633322432628304,
+          -0.8901179185171078
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          0.6806784082777888
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6293203910498377,
+            0.7771459614569707,
+            0.0
+          ],
+          [
+            -0.7771459614569707,
+            0.6293203910498377,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": 0.8901179185171078,
+        "display_limits_xyxy_m": [
+          -12.957489056241187,
+          -15.397321751036399,
+          86.91021355317714,
+          84.47038085838193
+        ]
+      }
+    },
+    {
+      "case": 16,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 74.17570012245916,
+      "execution_seconds": 74.17570012245916,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "7c0c51ca2d96a534fc9a8f3755547580d0534bcd2322415b86382778fa26813e",
+      "input_file": "benchmark/case_016.json",
+      "input_sha256": "74a95bd7420469955e0815915252221299adb122d55ff93c5020b5c7d74f28b1",
+      "image": "docs/gallery/brs100/case_016.png",
+      "image_sha256": "bcd9e4f14904934db7a8311323864031eb5486cb37fc8e10c0ed88781b27c2a9",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.0344394286427572e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          12.737125767166631,
+          99.84458773729703,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -73.28927359329877,
+          68.99172739833395,
+          -2.1991148575128556
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5132741228718345
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5877852522924731,
+            -0.8090169943749475,
+            0.0
+          ],
+          [
+            0.8090169943749475,
+            0.5877852522924731,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9424777960769379,
+        "display_limits_xyxy_m": [
+          -90.80854011247015,
+          -15.857890110688457,
+          13.769630800295815,
+          88.72028080207751
+        ]
+      }
+    },
+    {
+      "case": 17,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 62.611396835692325,
+      "execution_seconds": 62.611396835692325,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-reverse-search",
+      "record_sha256": "4c2808eb77a14dc9dbce2b622a2c9f81092b2251afdce1457f784d51eb91539e",
+      "input_file": "benchmark/case_017.json",
+      "input_sha256": "2889f5b13277aced444aa414c66acee3742c964fea71aea58ae6c4a0857b4986",
+      "image": "docs/gallery/brs100/case_017.png",
+      "image_sha256": "af325de55f999b2e882de7b7e2cac7284ace300483827b2b55c8bcf9f7f70268",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.541097775517888e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -4.017982163299145,
+          93.4826233490993,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          66.78257297266795,
+          65.53802709911578,
+          0.9948376736367674
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          0.7330382858376181
+        ],
+        "world_to_display_3x3": [
+          [
+            0.669130606358858,
+            0.7431448254773944,
+            0.0
+          ],
+          [
+            -0.7431448254773944,
+            0.669130606358858,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": 0.8377580409572785,
+        "display_limits_xyxy_m": [
+          -13.193276433077031,
+          -15.013884702914517,
+          83.36239493152623,
+          81.54178666168875
+        ]
+      }
+    },
+    {
+      "case": 18,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 86.35550706237852,
+      "execution_seconds": 76.35550706237852,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "1e57e2a2c4f7b235caa2520b056c93a7349ed27d9f7bb2543e1b1e8626b62a68",
+      "input_file": "benchmark/case_018.json",
+      "input_sha256": "fb66e468073c7069d422358efeb38dcc4225334bdabdc94ae67b6d3b0b1cf967",
+      "image": "docs/gallery/brs100/case_018.png",
+      "image_sha256": "603c9a2d89c54a3e0415ca900123af21d67c9571d0a8f62837926486834b80b7",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 8.129974723648305e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -4.017982163299145,
+          93.4826233490993,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -70.03689655716511,
+          62.04819231480568,
+          0.8028514559173914
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.373647782712288
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6946583704589975,
+            -0.719339800338651,
+            0.0
+          ],
+          [
+            0.719339800338651,
+            0.6946583704589975,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.8028514559173914,
+        "display_limits_xyxy_m": [
+          -82.72857615437206,
+          -14.937027779784366,
+          12.682547468151505,
+          80.47409584273922
+        ]
+      }
+    },
+    {
+      "case": 19,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 82.33616569891667,
+      "execution_seconds": 82.33616569891667,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-reverse-search",
+      "record_sha256": "2f42596b56cb53e42f0555dcf6ab598b96f0d451a8a35a73e75c975cd1e18424",
+      "input_file": "benchmark/case_019.json",
+      "input_sha256": "635a2e12f703b5f796b1d3441ae7c7782fb24b3e65fbec9e12b2987512195662",
+      "image": "docs/gallery/brs100/case_019.png",
+      "image_sha256": "fdcb7958c46bdf7d73878635c637a423f36bd44f5cb99ad64af81ac991f31219",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.603558935583274e-12,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -5.409392795701265,
+          98.38540376653508,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -68.62915302801578,
+          70.7035257917136,
+          0.715584993317675
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.2863813201125716
+        ],
+        "world_to_display_3x3": [
+          [
+            0.754709580222772,
+            -0.6560590289905072,
+            0.0
+          ],
+          [
+            0.6560590289905072,
+            0.754709580222772,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.715584993317675,
+        "display_limits_xyxy_m": [
+          -87.93218010775459,
+          -15.474390997484406,
+          13.258570578796885,
+          85.71635968906706
+        ]
+      }
+    },
+    {
+      "case": 20,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 54.45741155091413,
+      "execution_seconds": 54.45741155091413,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "59ba2f4955dd2c864be69bb4ac7b1a8d38caecbdb59b5d3180f21d59ee1ef3ca",
+      "input_file": "benchmark/case_020.json",
+      "input_sha256": "9bc2253c2ddaacd2ffdf530fa25096e5febde9c4956b782a021aea549d1c755f",
+      "image": "docs/gallery/brs100/case_020.png",
+      "image_sha256": "cf0e7bd4d2be22d2af711d4f444bf7515ef10771800da34b4e8a96b48e0e400c",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.5670743577459027e-11,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -5.384111711721314,
+          96.95331164572771,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -67.67053618553585,
+          69.63929803178644,
+          2.5481807079117207
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.2863813201125716
+        ],
+        "world_to_display_3x3": [
+          [
+            0.754709580222772,
+            -0.6560590289905072,
+            0.0
+          ],
+          [
+            0.6560590289905072,
+            0.754709580222772,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.715584993317675,
+        "display_limits_xyxy_m": [
+          -86.0003770160109,
+          -15.270472668328654,
+          13.28713593175356,
+          84.01704027943582
+        ]
+      }
+    },
+    {
+      "case": 21,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 28.246335287546543,
+      "execution_seconds": 28.246335287546543,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "7bfbbea345a4eb9fe56822300eaf5f67b0da45c2fa207c90a1a3da4f6828f2bc",
+      "input_file": "benchmark/case_021.json",
+      "input_sha256": "5147fa07506345f7b007248aa69b6becc0ead6cc7850e9ea218eebe0765e9bc4",
+      "image": "docs/gallery/brs100/case_021.png",
+      "image_sha256": "4b06c468400cc6f630b2c601da3a0cec73caaeff5e1ea96832a21a05500c0ad5",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 3.519831761827721e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          4.369667928041043,
+          44.93316981601639,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -30.46797409079265,
+          33.313455274394826,
+          2.670353755551324
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.4085543677521746
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6691306063588583,
+            -0.7431448254773941,
+            0.0
+          ],
+          [
+            0.7431448254773941,
+            0.6691306063588583,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.837758040957278,
+        "display_limits_xyxy_m": [
+          -46.81971479894645,
+          -10.918634199564167,
+          11.045040129071033,
+          46.946120728453316
+        ]
+      }
+    },
+    {
+      "case": 22,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 97.75795104895745,
+      "execution_seconds": 97.75795104895745,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-reverse-search",
+      "record_sha256": "e6650beeb994434b0f35916fce05d938d2a00b12085b4d49e4d4c561ae01a778",
+      "input_file": "benchmark/case_022.json",
+      "input_sha256": "43b1e55cff03f874e1ea4823c30a1d86d1bb5b56cfd07ee6f6020bc18bef5ced",
+      "image": "docs/gallery/brs100/case_022.png",
+      "image_sha256": "70658baeb26870d2f755fbfe8af725a2dea100e16c716ffa68e42699b9b248af",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 3.2983014157497553e-13,
+      "path_endpoint_heading_error_rad": 6.432490598706546e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          11.451245205478179,
+          44.936794855773684,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          17.59379556159939,
+          42.90576775216265,
+          1.6929693744344994
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          1.43116998663535
+        ],
+        "world_to_display_3x3": [
+          [
+            0.9902680687415703,
+            0.13917310096006563,
+            0.0
+          ],
+          [
+            -0.13917310096006563,
+            0.9902680687415703,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": 0.13962634015954656,
+        "display_limits_xyxy_m": [
+          -11.049319190004642,
+          -11.243651261729813,
+          59.21387144440948,
+          59.0195393726843
+        ]
+      }
+    },
+    {
+      "case": 23,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 28.33051337370491,
+      "execution_seconds": 28.33051337370491,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "ece531694e077f2b2b39a3771467ac742f501acb7342552fa813b36c574fa572",
+      "input_file": "benchmark/case_023.json",
+      "input_sha256": "e783508589e9523d4953e5edf3dcfb5da4d960b1cb1f4ba721d4ae97eec484f3",
+      "image": "docs/gallery/brs100/case_023.png",
+      "image_sha256": "851df2386ad8df2f62fc468865b4816868a6edbb404f25f17060f0638f835067",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 9.229234812851684e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          4.070247282212174,
+          45.26452607525005,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -30.914571298531527,
+          33.312662985467824,
+          2.670353755551324
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.4085543677521746
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6691306063588583,
+            -0.7431448254773941,
+            0.0
+          ],
+          [
+            0.7431448254773941,
+            0.6691306063588583,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.837758040957278,
+        "display_limits_xyxy_m": [
+          -47.1125208161046,
+          -10.98853775731638,
+          10.891248938490307,
+          47.015231997278526
+        ]
+      }
+    },
+    {
+      "case": 24,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 76.112572337969,
+      "execution_seconds": 66.112572337969,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "4c799fc3ff601fb8a4cfb4c1d8672d843ba4aac16ae49bc6bb8871bc5fe26fb4",
+      "input_file": "benchmark/case_024.json",
+      "input_sha256": "dc12afa1c4e8d40c306a994696d198d37d861a5694d62010188ed30c4a9ef7f0",
+      "image": "docs/gallery/brs100/case_024.png",
+      "image_sha256": "41693b8c386999bc4b3c5b471a10cbd37278f1c715e2037e978a98acfbbe619f",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 7.543051577418803e-14,
+      "path_endpoint_heading_error_rad": 2.4492935982947064e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -1.8100480728759187,
+          65.0216095334626,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -49.53163123354647,
+          42.16282115433168,
+          0.837758040957278
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.4085543677521746
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6691306063588583,
+            -0.7431448254773941,
+            0.0
+          ],
+          [
+            0.7431448254773941,
+            0.6691306063588583,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.837758040957278,
+        "display_limits_xyxy_m": [
+          -61.317528098051156,
+          -12.498209881865806,
+          11.758511603430819,
+          60.57782981961617
+        ]
+      }
+    },
+    {
+      "case": 25,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 55.14313294674963,
+      "execution_seconds": 55.14313294674963,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "499db5fe3988ceb32e91b962b698d24924d4764acd54c7a919c39b6e40067897",
+      "input_file": "benchmark/case_025.json",
+      "input_sha256": "21a17f2708568a9a15ebc2053c79fb5e797c6e877fe621c086d2440b16b2f9bd",
+      "image": "docs/gallery/brs100/case_025.png",
+      "image_sha256": "38d666fa571d527cb55c525427c3b8bb32ef7216ba90c3708e874195699d66a2",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 5.016611390908614e-12,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          8.300704374520077,
+          97.78885692649658,
+          1.3089969389957472
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          69.21617405783623,
+          69.57502052388713,
+          0.6108652381980153
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          0.8726646259971645
+        ],
+        "world_to_display_3x3": [
+          [
+            0.766044443118978,
+            0.6427876096865394,
+            0.0
+          ],
+          [
+            -0.6427876096865394,
+            0.766044443118978,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": 0.6981317007977319,
+        "display_limits_xyxy_m": [
+          -12.899233417917124,
+          -15.39878235772941,
+          87.11415585342559,
+          84.6146069136133
+        ]
+      }
+    },
+    {
+      "case": 26,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 88.78634964972983,
+      "execution_seconds": 78.78634964972983,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "624d6d934a093e91572e84f56dcd1605b55c61c698d467745119feb10d96440c",
+      "input_file": "benchmark/case_026.json",
+      "input_sha256": "8bb8019ea31a3631a264884cd54216aa77366ad9651029d6308a501627a13bbb",
+      "image": "docs/gallery/brs100/case_026.png",
+      "image_sha256": "ea9d92eb1486ae9c682cd7a9fc1ea99aae06034e655182cac89db743ae304e62",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.5413520698830343e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -11.50738640191313,
+          102.01047925759849,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -75.60963072944543,
+          69.43876122976825,
+          0.715584993317675
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.2863813201125716
+        ],
+        "world_to_display_3x3": [
+          [
+            0.754709580222772,
+            -0.6560590289905072,
+            0.0
+          ],
+          [
+            0.6560590289905072,
+            0.754709580222772,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.715584993317675,
+        "display_limits_xyxy_m": [
+          -88.75390299062047,
+          -15.571866589104133,
+          13.180772965130963,
+          86.3628093666473
+        ]
+      }
+    },
+    {
+      "case": 27,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 89.00890657776989,
+      "execution_seconds": 89.00890657776989,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "prefix+I-direct",
+      "record_sha256": "816d6b850a02995859afcd5ef27f344786b29b05f996aa78b41554c370e1bd33",
+      "input_file": "benchmark/case_027.json",
+      "input_sha256": "1c3fe080012c033df1408ce0412dafc5067e359d53debeb8f692888cd5f3a65a",
+      "image": "docs/gallery/brs100/case_027.png",
+      "image_sha256": "e26f4a11e3ad49973df41acee4e58c6429a8c7d36154fbe8cb565ded813d4a6d",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 4.467877568938663e-12,
+      "path_endpoint_heading_error_rad": 2.4492935982947064e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -14.923799616085624,
+          63.200666787346,
+          -1.6614617818938817
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -54.01732719527336,
+          36.04403473565353,
+          -0.9109702035363201
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.321287905152458
+        ],
+        "world_to_display_3x3": [
+          [
+            0.7313537016191706,
+            -0.6819983600624985,
+            0.0
+          ],
+          [
+            0.6819983600624985,
+            0.7313537016191706,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.7504915783575616,
+        "display_limits_xyxy_m": [
+          -85.80462580982915,
+          -15.26312730947295,
+          12.935894211378766,
+          83.47739271173496
+        ]
+      }
+    },
+    {
+      "case": 28,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 64.20985753154908,
+      "execution_seconds": 64.20985753154908,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "c864684881e2bda138ad5edda5908d2eb998ed6f61905cade03195ac37bad3e1",
+      "input_file": "benchmark/case_028.json",
+      "input_sha256": "b405051d60de15bec3df81e0f9966ac9323efe9df3a4baf11be591c60380dfee",
+      "image": "docs/gallery/brs100/case_028.png",
+      "image_sha256": "4f9658f1361e0d2311f6089eba6714ab925c3ae51b61cf06344389b9bf8fb6e9",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.011957872634528e-11,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          16.116429859119627,
+          114.28055510583575,
+          1.5707963267948966
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -81.56939980664242,
+          81.64690809752692,
+          2.495820830351891
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.495820830351891
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6018150231520485,
+            -0.7986355100472927,
+            0.0
+          ],
+          [
+            0.7986355100472927,
+            0.6018150231520485,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9250245035569944,
+        "display_limits_xyxy_m": [
+          -100.13094142226498,
+          -16.895603905305236,
+          13.578056032927442,
+          96.81339354988718
+        ]
+      }
+    },
+    {
+      "case": 29,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 56.45544171865669,
+      "execution_seconds": 56.45544171865669,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "71006719706e0657697538caeb6cb20a6e15687e59068d117c2d6859101d592a",
+      "input_file": "benchmark/case_029.json",
+      "input_sha256": "b502bb05ad96d8dc1e632fb4c7a4b638d770136503b113d0ea184d74261ec659",
+      "image": "docs/gallery/brs100/case_029.png",
+      "image_sha256": "6bbde601fd41fd476c827697b006069224c050abd912410194874cc4a4354bd4",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.873252259676734e-11,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          20.985910651168318,
+          99.49447189769126,
+          1.3089969389957472
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -72.01333912790285,
+          71.78883876835556,
+          2.3038346126325147
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5656340004316642
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5446390350150272,
+            -0.8386705679454239,
+            0.0
+          ],
+          [
+            0.8386705679454239,
+            0.5446390350150272,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9948376736367677,
+        "display_limits_xyxy_m": [
+          -89.65851919629384,
+          -15.66283388221008,
+          13.32162610374106,
+          87.31731141782481
+        ]
+      }
+    },
+    {
+      "case": 30,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 135.52907079377871,
+      "execution_seconds": 115.52907079377871,
+      "extra_stops": 2,
+      "cost_formula_residual": 0.0,
+      "branch": "prefix+II-fan",
+      "record_sha256": "06923d5aca75fa2cdcb946a0c25557d4d7ab4fdd88c7c7c1bf8c3de564d7d6bf",
+      "input_file": "benchmark/case_030.json",
+      "input_sha256": "001829e2f52c6a3fa8d64e13904eda8bfadb2a0e6bfd8378f778b4f7579b72b8",
+      "image": "docs/gallery/brs100/case_030.png",
+      "image_sha256": "8f929b3322168c326ed6bb739ea14544eeb477d0be7957e848ae2eb4fd712b3a",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.937335368997303e-11,
+      "path_endpoint_heading_error_rad": 2.4492935982947064e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          22.987292549721072,
+          -60.80525769011956,
+          -1.6094861984793498
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          37.55551237019051,
+          53.05919780905826,
+          0.5547220739936187
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          -2.548180707911721
+        ],
+        "world_to_display_3x3": [
+          [
+            -0.5591929034707467,
+            -0.8290375725550417,
+            0.0
+          ],
+          [
+            0.8290375725550417,
+            -0.5591929034707467,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -2.1642082724729685,
+        "display_limits_xyxy_m": [
+          -35.829734197540205,
+          -28.116277473759155,
+          81.2592560319046,
+          88.97271275568565
+        ]
+      }
+    },
+    {
+      "case": 31,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 77.30899219024774,
+      "execution_seconds": 77.30899219024774,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "8122d05d98890ad789e79aa0a82f56a558a503e590a1bbc90544edf8c0f43529",
+      "input_file": "benchmark/case_031.json",
+      "input_sha256": "7cbf3c1ef1c8206c1c7587eb70869d26ffd8a3ff683bd07b4bd7576473f304e4",
+      "image": "docs/gallery/brs100/case_031.png",
+      "image_sha256": "ba5b7698922377200f8cb9ed17c9b21a94456fe838cd71cb0ec2273c91106324",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 4.164764577889206e-12,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          15.737692658523194,
+          105.33342584340771,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -78.52496161847539,
+          71.94884274913512,
+          -2.164208272472969
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.548180707911721
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5591929034707468,
+            -0.8290375725550417,
+            0.0
+          ],
+          [
+            0.8290375725550417,
+            0.5591929034707468,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9773843811168246,
+        "display_limits_xyxy_m": [
+          -95.46908109826553,
+          -16.331327314218555,
+          13.354913234571498,
+          92.49266701861848
+        ]
+      }
+    },
+    {
+      "case": 32,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 82.12137284034218,
+      "execution_seconds": 72.12137284034218,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "III-fan",
+      "record_sha256": "1681f7bcf239c10de52f09665c7e971ea9a9ee3a12ec30b3ff06b2bf04c5bdf2",
+      "input_file": "benchmark/case_032.json",
+      "input_sha256": "2333ba053ea8b74820054d8d29472b03a920c68f70b9c59b2cb06aa17d1e505a",
+      "image": "docs/gallery/brs100/case_032.png",
+      "image_sha256": "a3bc13b0808533d8fa0b4d5a44ae2980afe571062a3ed7f27b9a857cb8056cc7",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.3493757796776125e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          9.844952791982067,
+          94.11095381378331,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -72.51628896433768,
+          60.78801327611463,
+          0.9773843811168246
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.548180707911721
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5591929034707468,
+            -0.8290375725550417,
+            0.0
+          ],
+          [
+            0.8290375725550417,
+            0.5591929034707468,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9773843811168246,
+        "display_limits_xyxy_m": [
+          -85.96943504501402,
+          -15.280100522648596,
+          13.353303553115154,
+          84.04263807548058
+        ]
+      }
+    },
+    {
+      "case": 33,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 83.98893986884077,
+      "execution_seconds": 73.98893986884077,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "f3125f1c6ca62f47e338264813921a67e06bc85bbce9eb98cf4bc353f51218e3",
+      "input_file": "benchmark/case_033.json",
+      "input_sha256": "39e1fee69721b9aee3c6b55fc4451a6df863aa781fa63d069e630a706e45c13c",
+      "image": "docs/gallery/brs100/case_033.png",
+      "image_sha256": "8a6bd09205d5c68ff2096038bf0fc7093bd5bcf5567048f9cd430385fdba75bd",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 6.456177466890162e-12,
+      "path_endpoint_heading_error_rad": 4.440892098500626e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          23.124747705823168,
+          111.71011196748628,
+          -1.622479228805628
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -81.09334277355313,
+          80.23573287542973,
+          -0.6276415551688603
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5656340004316642
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5446390350150272,
+            -0.8386705679454239,
+            0.0
+          ],
+          [
+            0.8386705679454239,
+            0.5446390350150272,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9948376736367677,
+        "display_limits_xyxy_m": [
+          -94.40839633811348,
+          -16.201379495012365,
+          13.26486836501224,
+          91.47188520811335
+        ]
+      }
+    },
+    {
+      "case": 34,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 30.515735454210798,
+      "execution_seconds": 30.515735454210798,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "31bdd061bc20a9d3527b1db5c27864a2467555506f0943f3772b1785a1da8462",
+      "input_file": "benchmark/case_034.json",
+      "input_sha256": "ca97c9e4c2dd7aa44b9eec424137a90890ab5094070c13bf2a9b8b8fa9c8f747",
+      "image": "docs/gallery/brs100/case_034.png",
+      "image_sha256": "501e39216508603b8f4cb782a6e63f1c5dcbb941e1af7f4f68ac7e02ab76ef57",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 3.2072285594425796e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -4.68718474074074,
+          49.73543252817454,
+          1.3089969389957472
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          33.824290558505155,
+          36.76275721123558,
+          0.47123889803846875
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          0.7330382858376181
+        ],
+        "world_to_display_3x3": [
+          [
+            0.669130606358858,
+            0.7431448254773944,
+            0.0
+          ],
+          [
+            -0.7431448254773944,
+            0.669130606358858,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": 0.8377580409572785,
+        "display_limits_xyxy_m": [
+          -11.270376275526658,
+          -11.276321023347155,
+          50.40136741311457,
+          50.39542266529408
+        ]
+      }
+    },
+    {
+      "case": 35,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 81.34652637268309,
+      "execution_seconds": 71.34652637268309,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "4cfa6c57dea26cadd0af1e57a64883a37cc42f84c17b28e1c0ee8c4287be25df",
+      "input_file": "benchmark/case_035.json",
+      "input_sha256": "c259de564f7777c3cb2ea1107f2ada2de6ccd25612e842523bb6b218455d88d4",
+      "image": "docs/gallery/brs100/case_035.png",
+      "image_sha256": "0aee8f1bc328d0dc564484572a7569570a9bf00265e6b5eb645ec0240e8c8700",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 8.658905754006747e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -11.33902021643511,
+          96.55521537655225,
+          -1.1419187343196644
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -68.38059621502974,
+          69.10555011833839,
+          -0.47869361856181913
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.234021442552742
+        ],
+        "world_to_display_3x3": [
+          [
+            0.7880107536067219,
+            -0.6156614753256583,
+            0.0
+          ],
+          [
+            0.6156614753256583,
+            0.7880107536067219,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.6632251157578453,
+        "display_limits_xyxy_m": [
+          -81.38470768692687,
+          -14.74066485162023,
+          13.268319360712262,
+          79.91236219601892
+        ]
+      }
+    },
+    {
+      "case": 36,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 45.81545293628743,
+      "execution_seconds": 45.81545293628743,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "5dc66b288a75298754a277531801aa95c0450cffd4fc80f60d27fc4df45358f3",
+      "input_file": "benchmark/case_036.json",
+      "input_sha256": "ddb24ae5bc3ad95f8135107c75e3be0c1f7bf453bec964b5a450f5ef090bc279",
+      "image": "docs/gallery/brs100/case_036.png",
+      "image_sha256": "8fb7953339e0f439fa9570c378b10a76598556a6bb36a6da6c603c7a2fa643c7",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.1985696613327918e-11,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -3.523288112634553,
+          79.98218005458288,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          57.08080332678042,
+          56.13683796739679,
+          0.9948376736367674
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          0.7330382858376181
+        ],
+        "world_to_display_3x3": [
+          [
+            0.669130606358858,
+            0.7431448254773944,
+            0.0
+          ],
+          [
+            -0.7431448254773944,
+            0.669130606358858,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": 0.8377580409572785,
+        "display_limits_xyxy_m": [
+          -12.779495342258166,
+          -13.885742007108236,
+          73.24684419481983,
+          72.14059752996975
+        ]
+      }
+    },
+    {
+      "case": 37,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 55.06953856852094,
+      "execution_seconds": 55.06953856852094,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "59515546f19dd6ca947279b53791ea1fa7e1857e9b7ff43fcd424b3fe31249e7",
+      "input_file": "benchmark/case_037.json",
+      "input_sha256": "5cbda84c56084f54ebb56c852e7a2d14b85c143ea4279846d42f3e27e7b8bd89",
+      "image": "docs/gallery/brs100/case_037.png",
+      "image_sha256": "5f3ef312992225a448c53b65b7b2452730023370604c6d1357a899798c535240",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 3.490938181480945e-13,
+      "path_endpoint_heading_error_rad": 2.4492935982947064e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -15.743626908164927,
+          47.44847330028476,
+          -1.8003616117080539
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -44.683562574814616,
+          22.41871188034578,
+          -1.0149634483106056
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.356194490192345
+        ],
+        "world_to_display_3x3": [
+          [
+            0.7071067811865476,
+            -0.7071067811865476,
+            0.0
+          ],
+          [
+            0.7071067811865476,
+            0.7071067811865476,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.7853981633974483,
+        "display_limits_xyxy_m": [
+          -61.24747802221522,
+          -12.477317981792838,
+          11.7113518082096,
+          60.48151184863198
+        ]
+      }
+    },
+    {
+      "case": 38,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 56.489623118410634,
+      "execution_seconds": 56.489623118410634,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "4c6122038f0caf62a7ec593594c66497a486a11a6b7e18c706e9e0ab2d072401",
+      "input_file": "benchmark/case_038.json",
+      "input_sha256": "0a597708ce1da83c53f74b48c9d971755319167f6a022a25a9910b9fe310879c",
+      "image": "docs/gallery/brs100/case_038.png",
+      "image_sha256": "313a208b9e3bf041131c653ac86ee0c05248096a502c57574b2f5fb17b78422c",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.0210803113811256e-11,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          20.697951281455296,
+          99.51014344481078,
+          1.3089969389957472
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -72.1833163064702,
+          71.55587105651351,
+          2.3038346126325147
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5656340004316642
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5446390350150272,
+            -0.8386705679454239,
+            0.0
+          ],
+          [
+            0.8386705679454239,
+            0.5446390350150272,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9948376736367677,
+        "display_limits_xyxy_m": [
+          -89.63914480307542,
+          -15.644980570774631,
+          13.132274531955296,
+          87.12643876425608
+        ]
+      }
+    },
+    {
+      "case": 39,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 60.6075421439685,
+      "execution_seconds": 60.6075421439685,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "724bdf75d864d4dbb1fdf5cc73cef605219199ccc55fabfa5682e2c3578bf0ce",
+      "input_file": "benchmark/case_039.json",
+      "input_sha256": "a3c0ec9a2a1aad08d97de33f55cb565c4229c9df2debe622d646b91c8bed493f",
+      "image": "docs/gallery/brs100/case_039.png",
+      "image_sha256": "ac2d676c647632092d1e709463d0647a0ae5c6ce193484c6b7236adda577098c",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.966112348485573e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          19.83703509950616,
+          99.84460219914206,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -71.68219738635655,
+          72.2780404252037,
+          0.9773843811168246
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.548180707911721
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5591929034707468,
+            -0.8290375725550417,
+            0.0
+          ],
+          [
+            0.8290375725550417,
+            0.5591929034707468,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9773843811168246,
+        "display_limits_xyxy_m": [
+          -90.47179383541905,
+          -15.783756459236272,
+          13.551733504195091,
+          88.23977088037788
+        ]
+      }
+    },
+    {
+      "case": 40,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 82.13799545204512,
+      "execution_seconds": 72.13799545204512,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "a1095b97c5a8df0c8a4e03788fffb6112029cc3b5b911a3926a21841c30ab818",
+      "input_file": "benchmark/case_040.json",
+      "input_sha256": "5be3b22a94e01f04d43c98c6ad6bc7e5515451cadeb823385c48ec9291d8f361",
+      "image": "docs/gallery/brs100/case_040.png",
+      "image_sha256": "6e28abba185db13e5c169d827b9ad33d501c61bc5c72e8a4d43db90df3e9afec",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 8.08670566798063e-14,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -11.350705088559337,
+          99.58151077501125,
+          -1.1419187343196644
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -71.48982992152665,
+          70.2461387695603,
+          -0.46124032604187604
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.251474735072685
+        ],
+        "world_to_display_3x3": [
+          [
+            0.777145961456971,
+            -0.6293203910498373,
+            0.0
+          ],
+          [
+            0.6293203910498373,
+            0.777145961456971,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.6806784082777884,
+        "display_limits_xyxy_m": [
+          -83.9119791760505,
+          -15.025056693287546,
+          12.715058907034283,
+          81.60198138979725
+        ]
+      }
+    },
+    {
+      "case": 41,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 61.541781467162316,
+      "execution_seconds": 61.541781467162316,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "b5d7092cad02156e1c16f561b6300f62141933d28f0995e93e24365856c83cdf",
+      "input_file": "benchmark/case_041.json",
+      "input_sha256": "8ddceab305a4ece8cddd5db8c63f474047c05c10c50b8cce217b8d38b3504ea0",
+      "image": "docs/gallery/brs100/case_041.png",
+      "image_sha256": "ff0e6c21952b58824000d0c0ba69221296acb9e0691266432b364b9acda9a6ee",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.733336507046741e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          13.026011437616447,
+          100.70224993696286,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -71.33484244342672,
+          72.26313285424965,
+          0.9075712110370513
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.478367537831948
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6156614753256583,
+            -0.7880107536067219,
+            0.0
+          ],
+          [
+            0.7880107536067219,
+            0.6156614753256583,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9075712110370513,
+        "display_limits_xyxy_m": [
+          -90.76047789676913,
+          -15.82031094393888,
+          13.231744302644103,
+          88.17191125547436
+        ]
+      }
+    },
+    {
+      "case": 42,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 59.11363856729453,
+      "execution_seconds": 59.11363856729453,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-reverse-search",
+      "record_sha256": "a00917098ee2d4b29e8df95c0236ca845f0c48fac2db2e0fa226833f251dbc32",
+      "input_file": "benchmark/case_042.json",
+      "input_sha256": "edd0790061d8f57b43fe09a4db93b2b170d35cb35cb72f03e79cf673f37909bf",
+      "image": "docs/gallery/brs100/case_042.png",
+      "image_sha256": "70fd086b1aa75aa9ba1f97a700433a58c6454d5fbe7c4be0de2e47e0143f1868",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 4.616237867235825e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -3.66073148369302,
+          101.40458705511259,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -70.57336648332577,
+          72.9087866722784,
+          2.5656340004316647
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.303834612632515
+        ],
+        "world_to_display_3x3": [
+          [
+            0.7431448254773941,
+            -0.6691306063588583,
+            0.0
+          ],
+          [
+            0.6691306063588583,
+            0.7431448254773941,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.7330382858376185,
+        "display_limits_xyxy_m": [
+          -89.25283076518983,
+          -15.660588547495136,
+          13.594338918855243,
+          87.18658113654993
+        ]
+      }
+    },
+    {
+      "case": 43,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 82.28830978344064,
+      "execution_seconds": 82.28830978344064,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "e5dc4da94973290af393a9e68b243c34681e165199050078e7865ded3c36d400",
+      "input_file": "benchmark/case_043.json",
+      "input_sha256": "a156995a5b123196591375435a1887592bb3f517e8d68351bf24d67e5c6c4ed5",
+      "image": "docs/gallery/brs100/case_043.png",
+      "image_sha256": "dabb5ffd3ce1013eb6c5d1026a1279ae30ca71576d4b6cb6e8d95385e90e9b89",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 9.40973780138374e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          23.210516614990716,
+          112.55304461156157,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -84.52248964044401,
+          77.86439929677725,
+          -2.111848394913139
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.600540585471551
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5150380749100543,
+            -0.8571673007021122,
+            0.0
+          ],
+          [
+            0.8571673007021122,
+            0.5150380749100543,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -1.0297442586766543,
+        "display_limits_xyxy_m": [
+          -101.85375160098579,
+          -17.019361930397647,
+          13.990836559559988,
+          98.82522623014813
+        ]
+      }
+    },
+    {
+      "case": 44,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 80.15337547595894,
+      "execution_seconds": 70.15337547595894,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "fc4348d7093afe76a2aaa3a9d73e11b065eb25275e4bab6b54d521cf16b3aa9a",
+      "input_file": "benchmark/case_044.json",
+      "input_sha256": "99777968c80a31937012ca6a94c7cb23c89f7fe465ab1742139c016210604318",
+      "image": "docs/gallery/brs100/case_044.png",
+      "image_sha256": "e0b262e3e953a6565ae1dcb0e2499ea30a3e2bd31d36a825bb9028fcdb61c9e3",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 4.11198998213922e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -3.6976549814548108,
+          103.65546670371663,
+          -1.1419187343196644
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -73.39715196144519,
+          73.28701463339674,
+          -0.39142715596210276
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.321287905152458
+        ],
+        "world_to_display_3x3": [
+          [
+            0.7313537016191706,
+            -0.6819983600624985,
+            0.0
+          ],
+          [
+            0.6819983600624985,
+            0.7313537016191706,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.7504915783575616,
+        "display_limits_xyxy_m": [
+          -86.13751119709389,
+          -15.28642427351528,
+          13.147096707004998,
+          83.9981836305836
+        ]
+      }
+    },
+    {
+      "case": 45,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 46.07742649716377,
+      "execution_seconds": 46.07742649716377,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "4106f844fc543b556b1385af17b3ce07c8b7c7d5afd543f7565fb0da51b2853b",
+      "input_file": "benchmark/case_045.json",
+      "input_sha256": "f5127f043ba790c938e7bf8cb0dae77fba99da9451a3f0c8ca3304a362ddceab",
+      "image": "docs/gallery/brs100/case_045.png",
+      "image_sha256": "455876e641d1215d3ae92fea9e8d63e5ed398850ccb840a617c28cb62787e6e3",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.5672447354211576e-11,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -6.7975173423682165,
+          79.70541400786976,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          57.664924330404624,
+          55.44290546277699,
+          0.9424777960769382
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          0.6806784082777888
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6293203910498377,
+            0.7771459614569707,
+            0.0
+          ],
+          [
+            -0.7771459614569707,
+            0.6293203910498377,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": 0.8901179185171078,
+        "display_limits_xyxy_m": [
+          -12.130197791408968,
+          -13.887905849989005,
+          73.50445644628331,
+          71.74674838770326
+        ]
+      }
+    },
+    {
+      "case": 46,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 84.69031399313425,
+      "execution_seconds": 84.69031399313425,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "1c60533ca9d487265138f99a131ea6ae086d36a1ac20aa20822cdb0c6573fac4",
+      "input_file": "benchmark/case_046.json",
+      "input_sha256": "7fe588e6cfec69ea80f511ac89324af457c0396bc587e580cd18487d2ef2a8f3",
+      "image": "docs/gallery/brs100/case_046.png",
+      "image_sha256": "53f0bf04a73c3d512e2acbfdfca756fbf2ed28e4cbc062ade6a4511ba124c67d",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 7.319010298853734e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          5.9259155756989585,
+          100.70225924178116,
+          -1.5647988880200379
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -60.19064981090235,
+          80.95151120980098,
+          -0.866667187222306
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.2689280275926285
+        ],
+        "world_to_display_3x3": [
+          [
+            0.766044443118978,
+            -0.6427876096865394,
+            0.0
+          ],
+          [
+            0.6427876096865394,
+            0.766044443118978,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.6981317007977319,
+        "display_limits_xyxy_m": [
+          -104.06648322928066,
+          -17.287790420133447,
+          14.10982694040522,
+          100.88851974955244
+        ]
+      }
+    },
+    {
+      "case": 47,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 87.84780504285865,
+      "execution_seconds": 77.84780504285865,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "08cec593a4d793a1395773e2ad6da11f134bf6dba853f040857d69775103e4e8",
+      "input_file": "benchmark/case_047.json",
+      "input_sha256": "da01e6ab75380b1771454f43bd5fa8fe39c69101239048f26ec02e000c9fb23a",
+      "image": "docs/gallery/brs100/case_047.png",
+      "image_sha256": "3a191aac1948e5864e0330c44d2e8ed72475d5cad9160bca128a4819f4baac12",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 9.979069892743448e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -11.317697929382241,
+          97.98383452210368,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -72.82475438671008,
+          66.52426070683603,
+          0.715584993317675
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.2863813201125716
+        ],
+        "world_to_display_3x3": [
+          [
+            0.754709580222772,
+            -0.6560590289905072,
+            0.0
+          ],
+          [
+            0.6560590289905072,
+            0.754709580222772,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.715584993317675,
+        "display_limits_xyxy_m": [
+          -85.76952802227177,
+          -15.23768142797589,
+          12.981274339517633,
+          83.51312093381352
+        ]
+      }
+    },
+    {
+      "case": 48,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 62.05093292733014,
+      "execution_seconds": 62.05093292733014,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "f6e969db63e679e98cec4b5f22a9e4798ccf3033b1596464c808f13adb6451aa",
+      "input_file": "benchmark/case_048.json",
+      "input_sha256": "8a644b9c551be7d1c7dffabb66629fc9977a3c996805911fc3fede24e143d6ed",
+      "image": "docs/gallery/brs100/case_048.png",
+      "image_sha256": "8e27e9801e57aa86d3c9b943198c981e560dc1e97e00d749794ea49224b55e0d",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.3685231244234593e-11,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          23.150792201606677,
+          110.27039677881929,
+          1.3089969389957472
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -79.87171116954315,
+          79.47345053644827,
+          2.3038346126325147
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5656340004316642
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5446390350150272,
+            -0.8386705679454239,
+            0.0
+          ],
+          [
+            0.8386705679454239,
+            0.5446390350150272,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9948376736367677,
+        "display_limits_xyxy_m": [
+          -97.8910878072459,
+          -16.584987294381204,
+          13.695822673052831,
+          95.00192318591752
+        ]
+      }
+    },
+    {
+      "case": 49,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 82.12137284034218,
+      "execution_seconds": 72.12137284034218,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "III-fan",
+      "record_sha256": "4c43f488fb5eb906b3a0dc50a0462b8a9f861e0a05ebdf8981e19010c71cb25c",
+      "input_file": "benchmark/case_049.json",
+      "input_sha256": "5220ed4d15638d36361e51657e2d53699c7655ab9bba580ea05105a64630a10b",
+      "image": "docs/gallery/brs100/case_049.png",
+      "image_sha256": "95ffa27620190fb403187350533631e9f218bdc128f1047cedb83ab3b6a44d67",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.3493757796776125e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          9.844952791982067,
+          94.11095381378331,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -72.51628896433768,
+          60.78801327611463,
+          0.9773843811168246
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.548180707911721
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5591929034707468,
+            -0.8290375725550417,
+            0.0
+          ],
+          [
+            0.8290375725550417,
+            0.5591929034707468,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9773843811168246,
+        "display_limits_xyxy_m": [
+          -85.96943504501402,
+          -15.280100522648596,
+          13.353303553115154,
+          84.04263807548058
+        ]
+      }
+    },
+    {
+      "case": 50,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 66.1985014533554,
+      "execution_seconds": 66.1985014533554,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "96ef1a22bf23cdc471132872b0421f0e4b7a106eecb7c952fec23af4e97f2923",
+      "input_file": "benchmark/case_050.json",
+      "input_sha256": "cbb2b35b09174daebbc1d955b78acc91c8ae58b348878860d2c31dfa70222e99",
+      "image": "docs/gallery/brs100/case_050.png",
+      "image_sha256": "163ae900e540b635166b3e67802581dd6fcb476e7578023eff29aaddb4df728e",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.1552462896239323e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          23.174433571005416,
+          110.43083617386,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -79.993390955487,
+          79.58065941444228,
+          0.9948376736367677
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5656340004316642
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5446390350150272,
+            -0.8386705679454239,
+            0.0
+          ],
+          [
+            0.8386705679454239,
+            0.5446390350150272,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9948376736367677,
+        "display_limits_xyxy_m": [
+          -98.74768453558917,
+          -16.67957626184954,
+          13.619183505511472,
+          95.68729177925111
+        ]
+      }
+    },
+    {
+      "case": 51,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 81.83084173297068,
+      "execution_seconds": 71.83084173297068,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "1c3128a039be8d4f7f6ffb1b4c8416f82adbe2339e3b223012de652dcffe9016",
+      "input_file": "benchmark/case_051.json",
+      "input_sha256": "f7daaaa56a80733401c13e2d8d2e55bb5679ddc59e3714066fc0787d66310dbb",
+      "image": "docs/gallery/brs100/case_051.png",
+      "image_sha256": "aad352ce843c16085d9ac81064634df8e00128348b68e5aa817a44476d3d7cb5",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 6.370701548353017e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          20.64961488980463,
+          114.57647479171014,
+          -1.5980164962965961
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -82.01142103253984,
+          82.63354035145846,
+          -0.6380854076997151
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5307274153917776
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5735764363510463,
+            -0.8191520442889917,
+            0.0
+          ],
+          [
+            0.8191520442889917,
+            0.5735764363510463,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.959931088596881,
+        "display_limits_xyxy_m": [
+          -96.00203353783216,
+          -16.428671724746238,
+          13.966529019709299,
+          93.53989083279522
+        ]
+      }
+    },
+    {
+      "case": 52,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 88.10946560291686,
+      "execution_seconds": 78.10946560291686,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "0a2659fd7da1530bf77c964a18e29ba1638c158f7785db391d64d076ef3437c7",
+      "input_file": "benchmark/case_052.json",
+      "input_sha256": "28b208854a861268080699b94082a952e63d0e4cad227b194177da86fca4bb17",
+      "image": "docs/gallery/brs100/case_052.png",
+      "image_sha256": "76597261c617f0c7f897d548f583d35b7bf4664deb510a56ff6d0378def7f94d",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.072825952404783e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -3.8818374544548604,
+          95.95906586641331,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -71.72372616152754,
+          63.866408146095615,
+          0.8028514559173914
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.373647782712288
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6946583704589975,
+            -0.719339800338651,
+            0.0
+          ],
+          [
+            0.719339800338651,
+            0.6946583704589975,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.8028514559173914,
+        "display_limits_xyxy_m": [
+          -84.54946209172813,
+          -15.139447332307856,
+          12.816603801145135,
+          82.22661856056541
+        ]
+      }
+    },
+    {
+      "case": 53,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 66.4718254539423,
+      "execution_seconds": 56.4718254539423,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "aba99bf5f3a649b71e758d0bc815e244fa322ed89773a9d605e2fa62a0b647a3",
+      "input_file": "benchmark/case_053.json",
+      "input_sha256": "5fa7856d940167fd7b3dbed159b7b02625d7097be4a105ecb45bd128fc409e32",
+      "image": "docs/gallery/brs100/case_053.png",
+      "image_sha256": "64e3a01ebcd32cfabebcc2c278ba76c0c07850d627ca84a8be0da553e4217976",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 8.943043454452173e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          12.575505949806768,
+          50.21751516113873,
+          -1.1688366350376393
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -38.435591699805045,
+          34.67920802928897,
+          -0.08673249880115529
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.6529004630313806
+        ],
+        "world_to_display_3x3": [
+          [
+            0.46947156278589103,
+            -0.8829475928589268,
+            0.0
+          ],
+          [
+            0.8829475928589268,
+            0.46947156278589103,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -1.082104136236484,
+        "display_limits_xyxy_m": [
+          -48.36882852918406,
+          -10.902271569872688,
+          10.770340501027672,
+          48.236897460339044
+        ]
+      }
+    },
+    {
+      "case": 54,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 55.10420095273638,
+      "execution_seconds": 55.10420095273638,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "cbbbdbe4f99fef1ab6d50678fb0b9a3410d1aba74d58c0064e6b832170b76307",
+      "input_file": "benchmark/case_054.json",
+      "input_sha256": "bee9774db10611ca96314862e8477307d2179032d9e7e4bbebccfab3d87e1b99",
+      "image": "docs/gallery/brs100/case_054.png",
+      "image_sha256": "266d41421391bf79665242b58905aa7dcfba997cd0c5c21514ca45219bb8ea52",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.3070298900799188e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -28.87013050894298,
+          86.85713347316195,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -64.02396262475985,
+          65.4108422251344,
+          -2.687807048071268
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.024581932313422
+        ],
+        "world_to_display_3x3": [
+          [
+            0.8987940462991671,
+            -0.4383711467890772,
+            0.0
+          ],
+          [
+            0.4383711467890772,
+            0.8987940462991671,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.4537856055185254,
+        "display_limits_xyxy_m": [
+          -82.20161418532334,
+          -14.535318841452984,
+          12.73953318447542,
+          80.40582852834576
+        ]
+      }
+    },
+    {
+      "case": 55,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 65.71067046465478,
+      "execution_seconds": 55.71067046465479,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "97bceeb47372770185696fa41c61d465fc70b8a2fabcba5bf49c2d51ef4828f4",
+      "input_file": "benchmark/case_055.json",
+      "input_sha256": "24a35a1352254c4f3610d827c17d63b92921da23659f80697e8faf1516963139",
+      "image": "docs/gallery/brs100/case_055.png",
+      "image_sha256": "c14886db45bdffda376d308f01aa2592c848984e3e7bb240a3bcca042b130855",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.3257912795786736e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          4.105097055637458,
+          50.44941315663264,
+          -1.1450306380534212
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -43.54407608050802,
+          25.805203893396218,
+          -0.028019916777050513
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.6878070480712672
+        ],
+        "world_to_display_3x3": [
+          [
+            0.4383711467890776,
+            -0.8987940462991669,
+            0.0
+          ],
+          [
+            0.8987940462991669,
+            0.4383711467890776,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -1.1170107212763707,
+        "display_limits_xyxy_m": [
+          -53.46762354798021,
+          -11.440575372348604,
+          10.873995784187446,
+          52.90104395981904
+        ]
+      }
+    },
+    {
+      "case": 56,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 110.04398348469898,
+      "execution_seconds": 100.04398348469898,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "III-fan",
+      "record_sha256": "6f40a2274bf7b4a41752f3032501bfdd73ffc10b163867b29529ead79e33d974",
+      "input_file": "benchmark/case_056.json",
+      "input_sha256": "a666d4c2426edbbe37fec24bc759d9e1b2f8fce7d847824548f5c65664bef208",
+      "image": "docs/gallery/brs100/case_056.png",
+      "image_sha256": "df6642b01fd548adc48be23f6c76b4b7554df09fcba01ab34fe290ac2abfe740",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.5670691478446973e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -0.9692529638167997,
+          151.3981496555113,
+          0.17453292519943295
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -113.15930832673921,
+          100.58484035596238,
+          1.012290966156711
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.4085543677521746
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6691306063588583,
+            -0.7431448254773941,
+            0.0
+          ],
+          [
+            0.7431448254773941,
+            0.6691306063588583,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.837758040957278,
+        "display_limits_xyxy_m": [
+          -129.43808155959013,
+          -20.28354528658719,
+          16.301088585958105,
+          125.45562485896104
+        ]
+      }
+    },
+    {
+      "case": 57,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 72.75208115701119,
+      "execution_seconds": 72.75208115701119,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "71b03c921d7d4e67aecffb9fa80217096bd466bb2d3bf1927d1783f48c2f388a",
+      "input_file": "benchmark/case_057.json",
+      "input_sha256": "f5037670ec79895d2048c464dba6f5b632ab4c2d6bd79fc38e806fb5bdf34ce5",
+      "image": "docs/gallery/brs100/case_057.png",
+      "image_sha256": "3ca53ad2d6d232672e46ffdbea1fa7c532813d75dc6f6e528aa2f456ef03e2f3",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.235215132374985e-11,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          27.70211167398837,
+          128.63144816744756,
+          1.5707963267948966
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -92.79175832023606,
+          93.29065353341551,
+          2.5656340004316642
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5656340004316642
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5446390350150272,
+            -0.8386705679454239,
+            0.0
+          ],
+          [
+            0.8386705679454239,
+            0.5446390350150272,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9948376736367677,
+        "display_limits_xyxy_m": [
+          -112.18990671440875,
+          -18.227163657946075,
+          14.164844050193246,
+          108.12758710665591
+        ]
+      }
+    },
+    {
+      "case": 58,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 57.08751752222387,
+      "execution_seconds": 57.08751752222387,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "23ac5db49a0804771079652e5c15ce28e8f0ab436e7ec6151ea58a3d630f8a9c",
+      "input_file": "benchmark/case_058.json",
+      "input_sha256": "877160a3e179f799997db127ac64ceaa53f2a9acf96753a694548165d2f8f988",
+      "image": "docs/gallery/brs100/case_058.png",
+      "image_sha256": "a2ffb17f05029c50763deddbba4a57caf8d4cf5b5a5f8414f55c3f7fd37183b1",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 4.849085180811835e-12,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -29.717876875936348,
+          91.98159283675123,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -67.03232714007589,
+          69.64504824454532,
+          -2.687807048071268
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.024581932313422
+        ],
+        "world_to_display_3x3": [
+          [
+            0.8987940462991671,
+            -0.4383711467890772,
+            0.0
+          ],
+          [
+            0.4383711467890772,
+            0.8987940462991671,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.4537856055185254,
+        "display_limits_xyxy_m": [
+          -85.94106854420374,
+          -15.013336190934293,
+          13.470623028039789,
+          84.39835538130924
+        ]
+      }
+    },
+    {
+      "case": 59,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 56.332172042599765,
+      "execution_seconds": 56.332172042599765,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "2a893542f89dc4ddb1aa143578a37d4402c924740729d8490e848c389b7c2bb3",
+      "input_file": "benchmark/case_059.json",
+      "input_sha256": "5593de156ecf728590d4b661667ea4e3c906c1bdff00e219fb1bb8faf237a8b7",
+      "image": "docs/gallery/brs100/case_059.png",
+      "image_sha256": "4402ea517455bd19532e72540bf0fc8ea8f8b5304155ecb8b1705ee8617b5ab0",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 6.898199943263594e-12,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          20.76153490049908,
+          99.22652445529594,
+          1.3089969389957472
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -71.91082328653492,
+          71.45472679364768,
+          2.3038346126325147
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5656340004316642
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5446390350150272,
+            -0.8386705679454239,
+            0.0
+          ],
+          [
+            0.8386705679454239,
+            0.5446390350150272,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9948376736367677,
+        "display_limits_xyxy_m": [
+          -89.42015856977345,
+          -15.622740445245135,
+          13.18578131858861,
+          86.98319944311693
+        ]
+      }
+    },
+    {
+      "case": 60,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 63.37533570324909,
+      "execution_seconds": 63.37533570324909,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "95fc08070406357a0f4a1632d39902cee6c75c38e30d197ec2016cf966757486",
+      "input_file": "benchmark/case_060.json",
+      "input_sha256": "709b0ab8d142e23c9c1f5b112fea0db93d9c81cc46ea95ed6dc869e72cc265bf",
+      "image": "docs/gallery/brs100/case_060.png",
+      "image_sha256": "d1991d973707ddd579cd8729e9a5192e4017a95bffb6b011e2c7362c092ce860",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 9.579344608306248e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -3.685925864667496,
+          102.44102944164261,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -73.81295175562657,
+          71.1294504102545,
+          -2.3736477827122884
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.3387411976724013
+        ],
+        "world_to_display_3x3": [
+          [
+            0.7193398003386513,
+            -0.694658370458997,
+            0.0
+          ],
+          [
+            0.694658370458997,
+            0.7193398003386513,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.7679448708775047,
+        "display_limits_xyxy_m": [
+          -92.07794601888776,
+          -15.997645169558965,
+          13.785446038203467,
+          89.86574688753227
+        ]
+      }
+    },
+    {
+      "case": 61,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 79.77446223057876,
+      "execution_seconds": 69.77446223057876,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "70db3d11f77bb90abaeaca7c3cd1cfe0d101bf4acdf99a9e4192dea46db044b1",
+      "input_file": "benchmark/case_061.json",
+      "input_sha256": "0efc69c5abc775197a7f9dcab7a6590403a4fce295393941a888e95b031a2366",
+      "image": "docs/gallery/brs100/case_061.png",
+      "image_sha256": "f382fb6eaf034701ad2922f0ab57f0e932b5b8206f3e1b24de6021d0ecd9d686",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.9343651503544612e-12,
+      "path_endpoint_heading_error_rad": 4.440892098500626e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          15.816321643837405,
+          107.56052427000856,
+          -1.622479228805628
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -76.38315418506623,
+          77.3630155068998,
+          -0.6974547252486336
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.495820830351891
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6018150231520485,
+            -0.7986355100472927,
+            0.0
+          ],
+          [
+            0.7986355100472927,
+            0.6018150231520485,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9250245035569944,
+        "display_limits_xyxy_m": [
+          -90.2560761120859,
+          -15.811438433131379,
+          13.836545796336843,
+          88.28118347529137
+        ]
+      }
+    },
+    {
+      "case": 62,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 45.81743748978856,
+      "execution_seconds": 45.81743748978856,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "2fb621d61769fdd5d89a6ae340dcece9fde54b8c9010563a4d97729238406755",
+      "input_file": "benchmark/case_062.json",
+      "input_sha256": "c0fc0d2b404113b3f32b7be4bbfe2875251a57fc60cbda02e68b331e1731b5f5",
+      "image": "docs/gallery/brs100/case_062.png",
+      "image_sha256": "71f6e9632cb02d1225e5ba26b24a2b9e1515a6bc0ad80b2b2debdce06b0e3732",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.3786762009855783e-11,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -3.5830336869866883,
+          79.96570293233376,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          57.028580846248715,
+          56.17021223502014,
+          0.9948376736367674
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          0.7330382858376181
+        ],
+        "world_to_display_3x3": [
+          [
+            0.669130606358858,
+            0.7431448254773944,
+            0.0
+          ],
+          [
+            -0.7431448254773944,
+            0.669130606358858,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": 0.8377580409572785,
+        "display_limits_xyxy_m": [
+          -12.824296172393105,
+          -13.88974691922304,
+          73.23942254442305,
+          72.17397179759311
+        ]
+      }
+    },
+    {
+      "case": 63,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 28.320932736758774,
+      "execution_seconds": 28.320932736758774,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "5f5063698479bd0058d8464357b222e0030a020e793b85d020a5bb1eaa57899d",
+      "input_file": "benchmark/case_063.json",
+      "input_sha256": "0725ffb6e7dfd6ab28af2f0719ba80db1c3fc11eace710169ae15c2b9560d565",
+      "image": "docs/gallery/brs100/case_063.png",
+      "image_sha256": "3a294af51a95bcfe3f0edda16e3f0a94502a8d1d23ba5cc91109cc9f0bcda982",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.2484998824883904e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          4.008389503873824,
+          45.27278256678217,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -30.96209800021777,
+          33.27221836876544,
+          2.670353755551324
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.4085543677521746
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6691306063588583,
+            -0.7431448254773941,
+            0.0
+          ],
+          [
+            0.7431448254773941,
+            0.6691306063588583,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.837758040957278,
+        "display_limits_xyxy_m": [
+          -47.16004751779084,
+          -11.032523416510692,
+          10.891248938490307,
+          47.01877303977045
+        ]
+      }
+    },
+    {
+      "case": 64,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 97.27897712409725,
+      "execution_seconds": 97.27897712409725,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "1d7d96c4b87ca123cf28321077aa17560681f5a8568bf475ff641615aa896108",
+      "input_file": "benchmark/case_064.json",
+      "input_sha256": "57f9bda5da34cd367c0e3c811a5401f26d67916d63cfef6eb164a713da87bd62",
+      "image": "docs/gallery/brs100/case_064.png",
+      "image_sha256": "916f6fb04d0864f11b300697dd7654e5c0bdebf50a507de1317213d8254c6542",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.502974964522101e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          16.681336928808207,
+          130.71746516910312,
+          -1.5057696561423226
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -82.44244496747379,
+          102.8035309206506,
+          -0.7029182002249312
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.373647782712288
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6946583704589975,
+            -0.719339800338651,
+            0.0
+          ],
+          [
+            0.719339800338651,
+            0.6946583704589975,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.8028514559173914,
+        "display_limits_xyxy_m": [
+          -125.86073674977709,
+          -19.817230870699976,
+          15.146348972593081,
+          121.18985485167019
+        ]
+      }
+    },
+    {
+      "case": 65,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 80.87036829627351,
+      "execution_seconds": 70.87036829627351,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "b04660b666f47b963e987bb09431a17cdcb32ffcc2d481f54ce5b0cafe43a1ac",
+      "input_file": "benchmark/case_065.json",
+      "input_sha256": "1779cd4195115159a81e344423d6fef32ef3b60a8fa4241c55f76217641cb013",
+      "image": "docs/gallery/brs100/case_065.png",
+      "image_sha256": "7a86eb36e5059b06ba29bf66be8f53b1d5cb1a9c59c5b25bb98b5fc52e583726",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 9.195336899445553e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          13.549718638068256,
+          114.5764596083759,
+          -1.5980164962965961
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -81.94544251462575,
+          81.21763615522661,
+          -0.6904452852595448
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.478367537831948
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6156614753256583,
+            -0.7880107536067219,
+            0.0
+          ],
+          [
+            0.7880107536067219,
+            0.6156614753256583,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9075712110370513,
+        "display_limits_xyxy_m": [
+          -95.3794722095715,
+          -16.35254942460309,
+          13.415417943244726,
+          92.44234072821314
+        ]
+      }
+    },
+    {
+      "case": 66,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 64.12861909653199,
+      "execution_seconds": 54.128619096532,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "c58c13df1c553b5961398ef9c1f40561a04987bc35e98a2bccc6077de83507eb",
+      "input_file": "benchmark/case_066.json",
+      "input_sha256": "029758251f7fd53b1de070d4b8ae24c4f4b2a9d3c145281947c6274c79d7add0",
+      "image": "docs/gallery/brs100/case_066.png",
+      "image_sha256": "a6c236213a620ee025883e38f5a05fdfb1e13512588b6e28578a4d5b2fb36fb4",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.2585468011575943e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          18.390614994241957,
+          46.51130760554797,
+          -1.1696883139542467
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          33.837280127141206,
+          36.83143940496647,
+          -1.5362074568730562
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          1.204277183876087
+        ],
+        "world_to_display_3x3": [
+          [
+            0.9335804264972016,
+            0.35836794954530055,
+            0.0
+          ],
+          [
+            -0.35836794954530055,
+            0.9335804264972016,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": 0.3665191429188095,
+        "display_limits_xyxy_m": [
+          -10.678651567993619,
+          -10.721881817762927,
+          46.81120215328807,
+          46.76797190351876
+        ]
+      }
+    },
+    {
+      "case": 67,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 54.061648974416755,
+      "execution_seconds": 54.061648974416755,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "fecab46b17e7ba3bc94ff8e58027bd04cb511a936eb2439d37e08ea81745753a",
+      "input_file": "benchmark/case_067.json",
+      "input_sha256": "b3d558b195d5a7d9b5b29f55476ea624069a2de7f3bdbd6a49ddbc6929bec9c8",
+      "image": "docs/gallery/brs100/case_067.png",
+      "image_sha256": "52d97b20c572f14f41a68f98a7dffda7aeac184afec9375375f348d7c83a97c4",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.9116479581227606e-11,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          8.232146494133875,
+          95.6141744972935,
+          1.3089969389957472
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          66.56952908658246,
+          69.12551191774584,
+          0.6283185307179584
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          0.8901179185171078
+        ],
+        "world_to_display_3x3": [
+          [
+            0.7771459614569707,
+            0.6293203910498376,
+            0.0
+          ],
+          [
+            -0.6293203910498376,
+            0.7771459614569707,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": 0.6806784082777888,
+        "display_limits_xyxy_m": [
+          -13.691030299882605,
+          -15.20848089941931,
+          85.21382857590825,
+          83.69637797637155
+        ]
+      }
+    },
+    {
+      "case": 68,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 62.39192888787069,
+      "execution_seconds": 62.39192888787069,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "7461c100c2de22a669e13c67c6e5ca9e898c5eb29248503b6fc71339aad789ad",
+      "input_file": "benchmark/case_068.json",
+      "input_sha256": "1c22fdab1f8cad4c4213b316a982908a11190352a9d03a6001a9d30f52095a19",
+      "image": "docs/gallery/brs100/case_068.png",
+      "image_sha256": "7c59a4bf40ea24949df3aaf9681f21433667228b4afa05626c93cc1a86738d05",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.3763431502706203e-11,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          23.130501574466486,
+          108.39641110713438,
+          1.5707963267948966
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -76.93028520377645,
+          79.79055873008345,
+          2.548180707911721
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.548180707911721
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5591929034707468,
+            -0.8290375725550417,
+            0.0
+          ],
+          [
+            0.8290375725550417,
+            0.5591929034707468,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9773843811168246,
+        "display_limits_xyxy_m": [
+          -96.38348035258579,
+          -16.495180070918863,
+          14.280000696065876,
+          94.1683009777328
+        ]
+      }
+    },
+    {
+      "case": 69,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 72.75208115701119,
+      "execution_seconds": 72.75208115701119,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "f32fcf865d4b34ef528267fb98d1d26d357d24578018fbe0571c865f02a17c0a",
+      "input_file": "benchmark/case_069.json",
+      "input_sha256": "bb9ae8e3717f1c17b3506f7bd51ce84628f6436fd66bd03abe3b42d906086aae",
+      "image": "docs/gallery/brs100/case_069.png",
+      "image_sha256": "86286acd7c060741d5526cd156030fde5741eaaf135de4aa57beb18265783f80",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.235215132374985e-11,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          27.70211167398837,
+          128.63144816744756,
+          1.5707963267948966
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -92.79175832023606,
+          93.29065353341551,
+          2.5656340004316642
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5656340004316642
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5446390350150272,
+            -0.8386705679454239,
+            0.0
+          ],
+          [
+            0.8386705679454239,
+            0.5446390350150272,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9948376736367677,
+        "display_limits_xyxy_m": [
+          -112.18990671440875,
+          -18.227163657946075,
+          14.164844050193246,
+          108.12758710665591
+        ]
+      }
+    },
+    {
+      "case": 70,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 80.93740766809368,
+      "execution_seconds": 80.93740766809368,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "2799d8edb7f771fc2561d1760c1a4690c0e51514c516bc93bb56f459981755c2",
+      "input_file": "benchmark/case_070.json",
+      "input_sha256": "c77deeecc80afe69e21ffde98f0f923d27f9b42b639afec0344fa7a20e8b4251",
+      "image": "docs/gallery/brs100/case_070.png",
+      "image_sha256": "5a801f7ec40a9b064cc10cc2417f3b0e6da71fee9fc5e9fb69e62425701fe6c5",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.9908080454660818e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          8.180178321630791,
+          95.60144854955843,
+          -1.496184939379128
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -56.546534558243835,
+          77.51800895018448,
+          -0.780599946061453
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.2863813201125716
+        ],
+        "world_to_display_3x3": [
+          [
+            0.754709580222772,
+            -0.6560590289905072,
+            0.0
+          ],
+          [
+            0.6560590289905072,
+            0.754709580222772,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.715584993317675,
+        "display_limits_xyxy_m": [
+          -99.23785826251776,
+          -16.753745384816593,
+          13.815738272757756,
+          96.29985115045892
+        ]
+      }
+    },
+    {
+      "case": 71,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 60.90328882337056,
+      "execution_seconds": 60.90328882337056,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "071d58b46cf1a29a3035c75cda447456f81825d03cd8c00aba62bc13f5995419",
+      "input_file": "benchmark/case_071.json",
+      "input_sha256": "2cd058cb4b37278792c140653aa65ab19b5287328d41a681b2528f1925487565",
+      "image": "docs/gallery/brs100/case_071.png",
+      "image_sha256": "b99309ef6c1a1574b642bfd59b4286d8ecb22c6a2b90677918d0929e5195bb89",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.162710481857071e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          13.598041062756486,
+          99.51012831225067,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -70.0432611806027,
+          71.9799549920037,
+          0.9075712110370513
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.478367537831948
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6156614753256583,
+            -0.7880107536067219,
+            0.0
+          ],
+          [
+            0.7880107536067219,
+            0.6156614753256583,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9075712110370513,
+        "display_limits_xyxy_m": [
+          -89.86786789713369,
+          -15.752172271940712,
+          13.630715565832688,
+          87.74641119102567
+        ]
+      }
+    },
+    {
+      "case": 72,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 81.66119910217627,
+      "execution_seconds": 71.66119910217627,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "III-fan",
+      "record_sha256": "7fc13ab2263ce3f61f2575b7bcac1c79ced7ad44df0241ee3223d49f0b93ec7c",
+      "input_file": "benchmark/case_072.json",
+      "input_sha256": "0df285690e586c92db794c78d1b8644392c8cfe425a71054a66b87ae2348f962",
+      "image": "docs/gallery/brs100/case_072.png",
+      "image_sha256": "a0fdccf722c91fd1c9426438bf33a0e0f999e8d044f196f60035a6110c95eb73",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.0310256582857452e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          7.74580154876322,
+          93.80575023893348,
+          -1.7106578240786974
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -66.88046844050592,
+          66.23080220486902,
+          -0.8379931980815327
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.443460952792061
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6427876096865395,
+            -0.7660444431189779,
+            0.0
+          ],
+          [
+            0.7660444431189779,
+            0.6427876096865395,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.8726646259971647,
+        "display_limits_xyxy_m": [
+          -79.46152754745648,
+          -14.558831215215376,
+          12.535029812574997,
+          77.43772614481611
+        ]
+      }
+    },
+    {
+      "case": 73,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 78.82111086110329,
+      "execution_seconds": 68.82111086110329,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "d2357900805e85f5ff726f4f4e0d99eb026dd01f5a466b8451feb060fe25b9cc",
+      "input_file": "benchmark/case_073.json",
+      "input_sha256": "ae14f5df7310bed837f2b9e457588758844f1265bc56c29ecba23c7320530b7b",
+      "image": "docs/gallery/brs100/case_073.png",
+      "image_sha256": "c9a887df96f1682800df99d8795aed125dd9b05ad1f8abc4d114f2fade895a81",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 7.649051476520344e-13,
+      "path_endpoint_heading_error_rad": 4.440892098500626e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -3.773083739174453,
+          98.80686977612373,
+          -1.1419187343196644
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -70.14558190938956,
+          69.68953303367599,
+          -0.39142715596210276
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.321287905152458
+        ],
+        "world_to_display_3x3": [
+          [
+            0.7313537016191706,
+            -0.6819983600624985,
+            0.0
+          ],
+          [
+            0.6819983600624985,
+            0.7313537016191706,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.7504915783575616,
+        "display_limits_xyxy_m": [
+          -82.58190692763054,
+          -14.887540850222894,
+          12.843062489597287,
+          80.53742856700494
+        ]
+      }
+    },
+    {
+      "case": 74,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 40.027906939289714,
+      "execution_seconds": 40.027906939289714,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "ffb87f6cac3bbb57c3ba8a8c8a70f013122df745265b842109593d55791a4bac",
+      "input_file": "benchmark/case_074.json",
+      "input_sha256": "528f2344737cf338496f3bf21751b38db8069ff9f3c2e9edf5a0a9cd5fce51f4",
+      "image": "docs/gallery/brs100/case_074.png",
+      "image_sha256": "185b95eae6c9dce646523047c399341d455254989cdc8a150d2673cfb1f5b139",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.122326900036386e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          10.165841640853026,
+          45.11314507338418,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -31.123637790298954,
+          34.20320694580237,
+          2.7925268031909267
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5307274153917776
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5735764363510463,
+            -0.8191520442889917,
+            0.0
+          ],
+          [
+            0.8191520442889917,
+            0.5735764363510463,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.959931088596881,
+        "display_limits_xyxy_m": [
+          -47.42068612844139,
+          -11.065278392563794,
+          10.805462761501186,
+          47.16087049737878
+        ]
+      }
+    },
+    {
+      "case": 75,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 80.4465113618962,
+      "execution_seconds": 70.4465113618962,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "ed56fed27bbb782ce4f97f56353a7fc039e31aa81f72aa97f78d1eaf26442200",
+      "input_file": "benchmark/case_075.json",
+      "input_sha256": "881d548c523e0b55c20416f3e991904526a1bb64bc4457c6ddcd40d742b0750e",
+      "image": "docs/gallery/brs100/case_075.png",
+      "image_sha256": "ddaf0b1eb2d85d76b6e69044325e4b687f773607392b35c65a4f40ff6e58cde2",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.693336015258705e-12,
+      "path_endpoint_heading_error_rad": 4.440892098500626e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          16.134104173146568,
+          110.52244608206726,
+          -1.622479228805628
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -78.55740382192644,
+          79.3993369631774,
+          -0.6974547252486336
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.495820830351891
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6018150231520485,
+            -0.7986355100472927,
+            0.0
+          ],
+          [
+            0.7986355100472927,
+            0.6018150231520485,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9250245035569944,
+        "display_limits_xyxy_m": [
+          -92.48354094603147,
+          -16.055797007884692,
+          13.889760993422207,
+          90.31750493156898
+        ]
+      }
+    },
+    {
+      "case": 76,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 64.09975304398915,
+      "execution_seconds": 54.099753043989146,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "83e187017da0d8e7c98933fe2b5cb0de6c8f1f7ec4d628f4238c3e37a8c5279e",
+      "input_file": "benchmark/case_076.json",
+      "input_sha256": "f3504697a86cb31363492dc79de3e1d96c44bb45f6fad2d869df3047a82ff5e2",
+      "image": "docs/gallery/brs100/case_076.png",
+      "image_sha256": "300185d24c8ca0f755815630600aada3ede784f4d7ebbda2ec78fccf7d2f91ef",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 5.202877768716586e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          18.721009339851783,
+          46.29802239462102,
+          -1.1767680613961142
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -37.10294770358881,
+          33.426850585426095,
+          0.04496241499991638
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.792526803190927
+        ],
+        "world_to_display_3x3": [
+          [
+            0.3420201433256688,
+            -0.9396926207859083,
+            0.0
+          ],
+          [
+            0.9396926207859083,
+            0.3420201433256688,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -1.2217304763960306,
+        "display_limits_xyxy_m": [
+          -46.88804073924038,
+          -10.654505201098651,
+          10.508472431167117,
+          46.74200796930885
+        ]
+      }
+    },
+    {
+      "case": 77,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 111.21348675794168,
+      "execution_seconds": 101.21348675794168,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "III-fan",
+      "record_sha256": "9f6dd582565d47de142fecd972db5eab752e57eecdb7371dd186f04f6780e734",
+      "input_file": "benchmark/case_077.json",
+      "input_sha256": "12d561f1f8b5f71c97489ba110ccb361ab667707c636ce25ff1fac94bb06eb60",
+      "image": "docs/gallery/brs100/case_077.png",
+      "image_sha256": "1173d86a1e788754bb38653e38f40c2cba761e842a849dd1b87d4a7b3e18dce3",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.1007041400564508e-11,
+      "path_endpoint_heading_error_rad": 1.133107779529596e-15,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -30.715601403745147,
+          145.45808836846837,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -108.59207964626526,
+          101.53454525186038,
+          0.6108652381980151
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.1816615649929116
+        ],
+        "world_to_display_3x3": [
+          [
+            0.8191520442889919,
+            -0.5735764363510458,
+            0.0
+          ],
+          [
+            0.5735764363510458,
+            0.8191520442889919,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.6108652381980151,
+        "display_limits_xyxy_m": [
+          -123.59561350503034,
+          -19.440726938805742,
+          15.094396833702142,
+          119.24928339992675
+        ]
+      }
+    },
+    {
+      "case": 78,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 70.69566479523601,
+      "execution_seconds": 70.69566479523601,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "60b1228f849fbb0cb81d397de4d830ac16b5e73e98804d6d5ab5131415c947fa",
+      "input_file": "benchmark/case_078.json",
+      "input_sha256": "395a01bb8fd96ddcba2fec2540abbaca2430cfee69667e182e8219a6bb843d1d",
+      "image": "docs/gallery/brs100/case_078.png",
+      "image_sha256": "06f03dd4de56c21ff74e3f2e72d6572fc20f9ea8802a8a168f5494f46f385be5",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.3622944310621613e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          15.940459835200265,
+          110.68442010330863,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -82.84775094420499,
+          75.10918237373062,
+          -2.164208272472969
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.548180707911721
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5591929034707468,
+            -0.8290375725550417,
+            0.0
+          ],
+          [
+            0.8290375725550417,
+            0.5591929034707468,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9773843811168246,
+        "display_limits_xyxy_m": [
+          -100.13213572829174,
+          -16.850062033306106,
+          13.695178538868092,
+          96.97725223385373
+        ]
+      }
+    },
+    {
+      "case": 79,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 60.05372663114758,
+      "execution_seconds": 60.05372663114758,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "41e3aa97454488809a5e9646fb0faa06c9f1bd767a0762fdca720a8330bafb0f",
+      "input_file": "benchmark/case_079.json",
+      "input_sha256": "2ea10a6b6eb3e00cc2864d3e417bb3268efe0163f78ea3ae557519c4fad82cdf",
+      "image": "docs/gallery/brs100/case_079.png",
+      "image_sha256": "b482a74ebccec6877634288e95e89d46c619267cb77f25fe2e765723af3383cc",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.714184833355895e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          23.04030924990284,
+          108.48913627180009,
+          1.3089969389957472
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -78.4379937366642,
+          78.4106477329412,
+          2.3038346126325147
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5656340004316642
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5446390350150272,
+            -0.8386705679454239,
+            0.0
+          ],
+          [
+            0.8386705679454239,
+            0.5446390350150272,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9948376736367677,
+        "display_limits_xyxy_m": [
+          -96.57905952084246,
+          -16.457450957960358,
+          13.817511819528356,
+          93.93912038241045
+        ]
+      }
+    },
+    {
+      "case": 80,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 40.10506984530998,
+      "execution_seconds": 40.10506984530998,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "ddc7d71873060275600ddf29d80df4163737a8062b10adfab422084440289480",
+      "input_file": "benchmark/case_080.json",
+      "input_sha256": "fa156c21579168b10a79dd015128c5f6ebee7362af2dbb103b8c9c3cd5533b2c",
+      "image": "docs/gallery/brs100/case_080.png",
+      "image_sha256": "b0cb4787ade8377b10b33424cc3d0ce3146b8b41c75484d4a44024311964d0f5",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.957958916920568e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          11.147634666551358,
+          45.1589693151495,
+          1.7453292519943295
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -31.20480410409915,
+          34.49438315277298,
+          2.7227136331111543
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.548180707911721
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5591929034707468,
+            -0.8290375725550417,
+            0.0
+          ],
+          [
+            0.8290375725550417,
+            0.5591929034707468,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9773843811168246,
+        "display_limits_xyxy_m": [
+          -47.6892833334288,
+          -10.928195086960592,
+          11.015671198279009,
+          47.77675944474721
+        ]
+      }
+    },
+    {
+      "case": 81,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 149.44310094605774,
+      "execution_seconds": 139.44310094605774,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "5838958c76f7ac69e08aa7103ecb83b4833d3ef79c2f57351be35f66cbb93957",
+      "input_file": "benchmark/case_081.json",
+      "input_sha256": "e04af4194f9534b66af99e6e757b12ebf7ff067d298a44ffcd9c18895e109f34",
+      "image": "docs/gallery/brs100/case_081.png",
+      "image_sha256": "6003c01bd248e5e3adc13339f56ce87be73a1efd1aaa9c4d08e501347e05571c",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.3175412849739583e-11,
+      "path_endpoint_heading_error_rad": 1.133107779529596e-15,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          29.69044752399595,
+          -74.27691177337965,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          36.57881073184485,
+          71.13770380191825,
+          2.2863813201125716
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          -2.4260076602721186
+        ],
+        "world_to_display_3x3": [
+          [
+            -0.6560590289905072,
+            -0.7547095802227721,
+            0.0
+          ],
+          [
+            0.7547095802227721,
+            -0.6560590289905072,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -2.2863813201125716,
+        "display_limits_xyxy_m": [
+          -73.17897719804219,
+          -39.570811708873464,
+          74.43723819397857,
+          108.0454036831473
+        ]
+      }
+    },
+    {
+      "case": 82,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 66.78734177887765,
+      "execution_seconds": 56.78734177887765,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "0b411ce2942d450032ea94b070c299a15aa60b6b0eb6734d88cba71c434fd104",
+      "input_file": "benchmark/case_082.json",
+      "input_sha256": "542920d2c35de144cb5ecfa240154906a81a0f04ef5c77da833ade12affd648a",
+      "image": "docs/gallery/brs100/case_082.png",
+      "image_sha256": "2f09bc21c8bfd2050f1fd946d7fec8fa95489fa5032b3d55e2598a9f688cee3a",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.3606442975110751e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          5.153218798935203,
+          50.85083676160725,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -19.32299966944676,
+          47.317913596437094,
+          -2.6529004630313815
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.0594885173533086
+        ],
+        "world_to_display_3x3": [
+          [
+            0.882947592858927,
+            -0.4694715627858906,
+            0.0
+          ],
+          [
+            0.4694715627858906,
+            0.882947592858927,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.48869219055841207,
+        "display_limits_xyxy_m": [
+          -58.59179945498806,
+          -11.918560883052761,
+          11.460607055423228,
+          58.133845627358525
+        ]
+      }
+    },
+    {
+      "case": 83,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 58.631494401475244,
+      "execution_seconds": 58.631494401475244,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "4466083a0ac9f269977beb7c051d0cf2b02bd2bfc54ca2f9d0515a86e7fdf50a",
+      "input_file": "benchmark/case_083.json",
+      "input_sha256": "0a88cc054170aa7d147c119ded6536a8a3ba3930302f8ba05e41d22ba4711ff0",
+      "image": "docs/gallery/brs100/case_083.png",
+      "image_sha256": "2f7a1b791f42ebba93326230ed71d0c36b4b1a8693e146323b933431c4f74e0e",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 3.4133463735822377e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -11.316409170916337,
+          94.48198804163063,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -68.2539433468973,
+          66.30464839225804,
+          -2.460914245312005
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.251474735072685
+        ],
+        "world_to_display_3x3": [
+          [
+            0.777145961456971,
+            -0.6293203910498373,
+            0.0
+          ],
+          [
+            0.6293203910498373,
+            0.777145961456971,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.6806784082777884,
+        "display_limits_xyxy_m": [
+          -86.06238021738905,
+          -15.24726290324618,
+          13.013741532050886,
+          83.82885884619375
+        ]
+      }
+    },
+    {
+      "case": 84,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 120.47227358069829,
+      "execution_seconds": 110.47227358069829,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "III-fan",
+      "record_sha256": "614058fd08db2dd72a60857e4597f6aab709554ddf5fadeaa059dcbace55e563",
+      "input_file": "benchmark/case_084.json",
+      "input_sha256": "fcaa72a73e3fbdb57cabab6c324977d9096c28b904fba7208429bed8aaa56710",
+      "image": "docs/gallery/brs100/case_084.png",
+      "image_sha256": "9ee9b6998c179265901f83af938e30824e8bfb99d490b40873429fc1ea92d886",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 7.878161540110094e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          28.310023896193226,
+          128.49388847699325,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -87.31352491297689,
+          98.43010309967156,
+          -2.1991148575128556
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5132741228718345
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5877852522924731,
+            -0.8090169943749475,
+            0.0
+          ],
+          [
+            0.8090169943749475,
+            0.5877852522924731,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9424777960769379,
+        "display_limits_xyxy_m": [
+          -113.43947027926585,
+          -18.380433601073328,
+          14.437368319160711,
+          109.49640499735324
+        ]
+      }
+    },
+    {
+      "case": 85,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 44.21288508297038,
+      "execution_seconds": 44.21288508297038,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "be65e5e6a3697ec64aff87e218eac3564d55f5eaa4e68dc26e3332ff8a7ebdbf",
+      "input_file": "benchmark/case_085.json",
+      "input_sha256": "c81fdbfc91bafcd25c91ffe0687123389c7b38f2222d5a94d5f21311557d5929",
+      "image": "docs/gallery/brs100/case_085.png",
+      "image_sha256": "498d3c5043fb8eb8659ac07daf1214a75c4f0af88365ac88d3edd2fbf2a7dfb3",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.9484086512478692e-12,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -21.778172976308745,
+          71.20169951729126,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -52.65615855169126,
+          52.64313629444783,
+          2.3212879051524578
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.0594885173533086
+        ],
+        "world_to_display_3x3": [
+          [
+            0.882947592858927,
+            -0.4694715627858906,
+            0.0
+          ],
+          [
+            0.4694715627858906,
+            0.882947592858927,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.48869219055841207,
+        "display_limits_xyxy_m": [
+          -69.11684226078512,
+          -13.115167940359331,
+          12.103896784487496,
+          68.10557110491328
+        ]
+      }
+    },
+    {
+      "case": 86,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 72.3605662137502,
+      "execution_seconds": 72.3605662137502,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "29b2e82406fe9a6e7bef06ae5259f6c091c2aa6f8b58b9f5509d5d0c73d479d4",
+      "input_file": "benchmark/case_086.json",
+      "input_sha256": "ac8916890a97ac91a3e6ad97febe702e3622b0af5e79622e8b8b901db4c7ba85",
+      "image": "docs/gallery/brs100/case_086.png",
+      "image_sha256": "0a83a9aaeba05af5b59fa4cd46291924f2e58842da0a194a1f5fc1f343db20dd",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.4920292287646898e-11,
+      "path_endpoint_heading_error_rad": 2.220446049250313e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          12.985001210455554,
+          130.80169339539395,
+          1.832595714594046
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -91.85331248624831,
+          94.02479586173958,
+          2.7052603405912103
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.443460952792061
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6427876096865395,
+            -0.7660444431189779,
+            0.0
+          ],
+          [
+            0.7660444431189779,
+            0.6427876096865395,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.8726646259971647,
+        "display_limits_xyxy_m": [
+          -111.57610611175227,
+          -18.19417783841652,
+          14.3550531835279,
+          107.73698145686365
+        ]
+      }
+    },
+    {
+      "case": 87,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 65.71067046465478,
+      "execution_seconds": 55.71067046465479,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "aee2c14e73a5a70840c5acc15d70801da5192df3a2bf8da5711ad1e11d7afc23",
+      "input_file": "benchmark/case_087.json",
+      "input_sha256": "fee0a4890c254bc48faaf3c42c939206b4cd63e73ca075c1bb5e880c3c507161",
+      "image": "docs/gallery/brs100/case_087.png",
+      "image_sha256": "bd671895563f92d1c6dcac5b6f673a618b8f3b8024a6af18fb4be76d400ad341",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.3257912795786736e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          4.105097055637458,
+          50.44941315663264,
+          -1.1450306380534212
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -43.54407608050802,
+          25.805203893396218,
+          -0.028019916777050513
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.6878070480712672
+        ],
+        "world_to_display_3x3": [
+          [
+            0.4383711467890776,
+            -0.8987940462991669,
+            0.0
+          ],
+          [
+            0.8987940462991669,
+            0.4383711467890776,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -1.1170107212763707,
+        "display_limits_xyxy_m": [
+          -53.46762354798021,
+          -11.440575372348604,
+          10.873995784187446,
+          52.90104395981904
+        ]
+      }
+    },
+    {
+      "case": 88,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 66.14728641067923,
+      "execution_seconds": 56.14728641067923,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "7e99ddfeeceaff5026c896a383900b97ada241893ef1e8208c0b63ae61710ac4",
+      "input_file": "benchmark/case_088.json",
+      "input_sha256": "f94b069ba02973e2726eaa3314c770f93399a497eeceb9b17c478ac2fd8a294f",
+      "image": "docs/gallery/brs100/case_088.png",
+      "image_sha256": "8b380d1844004957755a3e14ac5942094c63bf2e3c850967c60fa712c22d1c7a",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.7295258673720734e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          3.370260475662331,
+          50.94174787339881,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -20.124145502620987,
+          46.91949594635564,
+          -2.6703537555513246
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.0420352248333655
+        ],
+        "world_to_display_3x3": [
+          [
+            0.8910065241883679,
+            -0.45399049973954675,
+            0.0
+          ],
+          [
+            0.45399049973954675,
+            0.8910065241883679,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.47123889803846897,
+        "display_limits_xyxy_m": [
+          -58.02227239803935,
+          -11.840948345278893,
+          11.537936629278903,
+          57.71926068203936
+        ]
+      }
+    },
+    {
+      "case": 89,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 51.2291743472266,
+      "execution_seconds": 51.2291743472266,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "2852b0224fd14c989c4dd26632cac6115e0acac7c7124d648cf915a1b823f3e3",
+      "input_file": "benchmark/case_089.json",
+      "input_sha256": "2c40a970442120aabe40eff53bcd4c553c67098e0c6a467ac8939b375f02929d",
+      "image": "docs/gallery/brs100/case_089.png",
+      "image_sha256": "d51933f3aeeeb28bb40bda84ceb5b2590563fde4ff69a0a0afb714194cfd86ba",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 8.38328370197735e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          1.1145405485647615,
+          91.81809536093698,
+          1.3089969389957472
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -66.39138909149892,
+          63.434913816018614,
+          2.129301687433082
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.3911010752322315
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6819983600624985,
+            -0.7313537016191705,
+            0.0
+          ],
+          [
+            0.7313537016191705,
+            0.6819983600624985,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.8203047484373349,
+        "display_limits_xyxy_m": [
+          -82.28726789265204,
+          -14.892945980504889,
+          12.619036719316625,
+          80.01335863146377
+        ]
+      }
+    },
+    {
+      "case": 90,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 66.36928774621073,
+      "execution_seconds": 56.36928774621073,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "feea9abedd9d18dda7f09483d4fb60cd83f0f291033a2dbfac06154e123a4f92",
+      "input_file": "benchmark/case_090.json",
+      "input_sha256": "a30721b664ec160a966a1963a24ec411213c504ff8f369d4a400e284bc83438c",
+      "image": "docs/gallery/brs100/case_090.png",
+      "image_sha256": "8195ce7eeaa2b092a4b151c4f6b0fad0099c69187f0d9d60cd1780d7598ce114",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 3.0304688255519357e-12,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          12.237118649465241,
+          50.563023350464036,
+          -1.1628794099952418
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -38.29074382950867,
+          35.21626527847047,
+          -0.0982285662787008
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.6354471705114375
+        ],
+        "world_to_display_3x3": [
+          [
+            0.4848096202463371,
+            -0.8746197071393957,
+            0.0
+          ],
+          [
+            0.8746197071393957,
+            0.4848096202463371,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -1.064650843716541,
+        "display_limits_xyxy_m": [
+          -48.46157711113543,
+          -10.95189189909487,
+          11.00066902164685,
+          48.510354233687416
+        ]
+      }
+    },
+    {
+      "case": 91,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 80.03816065752736,
+      "execution_seconds": 70.03816065752736,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "52ad3c415dd692647b2d774a16c02211418d847043454188a6471d34c74402bc",
+      "input_file": "benchmark/case_091.json",
+      "input_sha256": "185d94920fe3c1caee1a03f10cbaf6b14b1592a4b32b225e86479ba1e571a4b8",
+      "image": "docs/gallery/brs100/case_091.png",
+      "image_sha256": "18988cd3fe275c794b3f919720ad6c4e73455ef7c9d830fcc27240081aa008ad",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.1847191235605439e-11,
+      "path_endpoint_heading_error_rad": 4.440892098500626e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          15.877766618062338,
+          108.82935215226465,
+          -1.622479228805628
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -77.3595066793883,
+          78.17568732656568,
+          -0.6974547252486336
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.495820830351891
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6018150231520485,
+            -0.7986355100472927,
+            0.0
+          ],
+          [
+            0.7986355100472927,
+            0.6018150231520485,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9250245035569944,
+        "display_limits_xyxy_m": [
+          -91.19934857825984,
+          -15.908959051491285,
+          13.803465768188708,
+          89.09385529495727
+        ]
+      }
+    },
+    {
+      "case": 92,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 77.34477849462859,
+      "execution_seconds": 67.34477849462859,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "c85ed364e4972ffd44c179275ce8544ad8abff1b3f345638897ee5ad455ac55f",
+      "input_file": "benchmark/case_092.json",
+      "input_sha256": "0a63d1c3011fdcb3a9f0f0a34a42bc9e0cf67116563a8346a0065ee3b669398a",
+      "image": "docs/gallery/brs100/case_092.png",
+      "image_sha256": "d5f3d312553283884ee58821df37bad31643cb746ca80bbd7ebc46b741bb292d",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 9.577535414254351e-12,
+      "path_endpoint_heading_error_rad": 4.440892098500626e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          13.886000220429779,
+          99.49445654149869,
+          -1.638396635938219
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -71.10300250275071,
+          70.96711153558228,
+          -0.7133721323812245
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.495820830351891
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6018150231520485,
+            -0.7986355100472927,
+            0.0
+          ],
+          [
+            0.7986355100472927,
+            0.6018150231520485,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9250245035569944,
+        "display_limits_xyxy_m": [
+          -84.04719402665539,
+          -15.04707799186291,
+          12.898691249337247,
+          81.89880728412973
+        ]
+      }
+    },
+    {
+      "case": 93,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 52.94379691911406,
+      "execution_seconds": 52.94379691911406,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "2835202c0ad523b9a2f98319733bd335ec9d42bf9b3f87b4bfd75a1a41088561",
+      "input_file": "benchmark/case_093.json",
+      "input_sha256": "749991f29c5639a1ba508efb898158acaad58261de897e3521ce34bbcf39f090",
+      "image": "docs/gallery/brs100/case_093.png",
+      "image_sha256": "5a146b1b2db13dda0940164c709a5779f21160d93ed8b3dd7492c7ff28f16f29",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.9516805375439662e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -11.316409170916337,
+          94.48198804163063,
+          1.3089969389957472
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          66.304648392258,
+          68.25394334689733,
+          0.41887902047863945
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          0.6806784082777888
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6293203910498377,
+            0.7771459614569707,
+            0.0
+          ],
+          [
+            -0.7771459614569707,
+            0.6293203910498377,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": 0.8901179185171078,
+        "display_limits_xyxy_m": [
+          -12.724198852295444,
+          -15.127050094394086,
+          84.42465954387879,
+          82.02180830178014
+        ]
+      }
+    },
+    {
+      "case": 94,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 89.53682002969305,
+      "execution_seconds": 79.53682002969305,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "4b598ff5a9ef6bbafdf9a82c2c223c1a2f9f5c76625cf6e57efc3725b1c2bdf9",
+      "input_file": "benchmark/case_094.json",
+      "input_sha256": "c052846ec0dfe6adfe396ac0665d5e29b588d54f91ea62183b977f8d6fdd7d10",
+      "image": "docs/gallery/brs100/case_094.png",
+      "image_sha256": "27314272ae2bf52737bfc4aea46bbb9f6dc4a3450a152f528f50163e3359f382",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 9.848928353493697e-13,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -3.6534772156940747,
+          101.69473981880789,
+          0.0
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -75.69099236591545,
+          68.01501067590561,
+          0.8028514559173914
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.373647782712288
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6946583704589975,
+            -0.719339800338651,
+            0.0
+          ],
+          [
+            0.719339800338651,
+            0.6946583704589975,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.8028514559173914,
+        "display_limits_xyxy_m": [
+          -88.80009834973485,
+          -15.615519276834409,
+          13.099973854763931,
+          86.28455292766438
+        ]
+      }
+    },
+    {
+      "case": 95,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 80.85241964630706,
+      "execution_seconds": 70.85241964630706,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "edd5b664b5e8666e5345dec05f8a8feaeb31abe11ed55934b5e391b7c3082095",
+      "input_file": "benchmark/case_095.json",
+      "input_sha256": "28687dc3d9bf9485b6a2d2920ce7dccd3c08afa71065a129c2018d3a68fcb511",
+      "image": "docs/gallery/brs100/case_095.png",
+      "image_sha256": "efa9d83285eae3f15ee95808ecc2c4e9c1fd71adbebd0f4cf7b22ce791cb0647",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 7.392093810824668e-12,
+      "path_endpoint_heading_error_rad": 4.440892098500626e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          16.135868533573174,
+          112.58124173887964,
+          -1.622479228805628
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -80.20056932277696,
+          80.63976019993649,
+          -0.6974547252486336
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.495820830351891
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6018150231520485,
+            -0.7986355100472927,
+            0.0
+          ],
+          [
+            0.7986355100472927,
+            0.6018150231520485,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9250245035569944,
+        "display_limits_xyxy_m": [
+          -93.99976070904182,
+          -16.204647796295784,
+          13.76281525558204,
+          91.55792816832808
+        ]
+      }
+    },
+    {
+      "case": 96,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 82.08735757374377,
+      "execution_seconds": 72.08735757374377,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "II-fan",
+      "record_sha256": "f7ef352a68470dadfa45b5dbdb121f5b3f04fadd099141940aa6d11c6952788d",
+      "input_file": "benchmark/case_096.json",
+      "input_sha256": "e8e6a4879a964631229485e0ff820651b2726beb72908724d93e9b65c24101cb",
+      "image": "docs/gallery/brs100/case_096.png",
+      "image_sha256": "43e42927c2a48843e09b708bfcf7ed4f72514df0c1a0f0e3e8997574d98d8e2d",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.9185783009135197e-12,
+      "path_endpoint_heading_error_rad": 4.440892098500626e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          23.347771193593374,
+          113.81497408726928,
+          -1.622479228805628
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -82.73716138583349,
+          81.56916618434143,
+          -0.6276415551688603
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5656340004316642
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5446390350150272,
+            -0.8386705679454239,
+            0.0
+          ],
+          [
+            0.8386705679454239,
+            0.5446390350150272,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9948376736367677,
+        "display_limits_xyxy_m": [
+          -96.0732477412885,
+          -16.39863772848601,
+          13.285901155906899,
+          92.96051116870939
+        ]
+      }
+    },
+    {
+      "case": 97,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 86.42079998898511,
+      "execution_seconds": 76.42079998898511,
+      "extra_stops": 1,
+      "cost_formula_residual": 0.0,
+      "branch": "III-fan",
+      "record_sha256": "a8da2bd6ab30e3ed3989ac2f1c6b8e5aa9111b883acc95b41816358f34f0b97b",
+      "input_file": "benchmark/case_097.json",
+      "input_sha256": "8f5ac30f731a790d77c7ea31d763eea7dea1d6c613e6c376e1c2eac3ea94bced",
+      "image": "docs/gallery/brs100/case_097.png",
+      "image_sha256": "d4e2df304e83f13847b3efb6e41a9e38f5842eb1be40beda75f9d2f9f83ec316",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.0128523221378574e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          11.039546674700182,
+          100.30779733541777,
+          -1.6332509164666724
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -74.66182998528787,
+          67.89062483372868,
+          -0.6907731203897345
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5132741228718345
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5877852522924731,
+            -0.8090169943749475,
+            0.0
+          ],
+          [
+            0.8090169943749475,
+            0.5877852522924731,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.9424777960769379,
+        "display_limits_xyxy_m": [
+          -88.00555754668598,
+          -15.506917643107975,
+          13.29687033532882,
+          85.79551023890683
+        ]
+      }
+    },
+    {
+      "case": 98,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 67.44259312715712,
+      "execution_seconds": 67.44259312715712,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "54af1ec5e8b98114e60a976aa1db332bf9fe9a16b3ca503b6e9ed5edc88849d1",
+      "input_file": "benchmark/case_098.json",
+      "input_sha256": "1cb09aae74fc8c2fd1cd2f96722fe6dc4e9590779f3810f08b772b3077179218",
+      "image": "docs/gallery/brs100/case_098.png",
+      "image_sha256": "5aaa861c9687dad07bb44c20a4dbe6eaffafed7be7f1d52b68bb8ec3eb017c7d",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 7.293101960841267e-13,
+      "path_endpoint_heading_error_rad": 4.440892098500626e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          8.22737612184509,
+          93.35761117622559,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          -71.7550489684544,
+          60.287197894049925,
+          -2.1816615649929125
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          2.5307274153917776
+        ],
+        "world_to_display_3x3": [
+          [
+            0.5735764363510463,
+            -0.8191520442889917,
+            0.0
+          ],
+          [
+            0.8191520442889917,
+            0.5735764363510463,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": -0.959931088596881,
+        "display_limits_xyxy_m": [
+          -88.34797441161618,
+          -15.540640267945149,
+          12.922945505394189,
+          85.73027964906521
+        ]
+      }
+    },
+    {
+      "case": 99,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 61.39440117607294,
+      "execution_seconds": 61.39440117607294,
+      "extra_stops": 0,
+      "cost_formula_residual": 0.0,
+      "branch": "I-direct",
+      "record_sha256": "6fb83f95fa70b5f8ab236599095ed2f7df5337787e01d64ce41e92e5214a7045",
+      "input_file": "benchmark/case_099.json",
+      "input_sha256": "90b3c98c11828088b4f43d00caef72100844e6b70bdb2105638856734971aee8",
+      "image": "docs/gallery/brs100/case_099.png",
+      "image_sha256": "8f328f802470c17f4fc67616e1b6d05a7e2623aa4a978cf338981abae7153ec5",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 1.725122030881683e-11,
+      "path_endpoint_heading_error_rad": 0.0,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          -11.52404739545262,
+          100.13484677978823,
+          3.141592653589793
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          70.56707376264187,
+          71.97276782618664,
+          2.2514747350726854
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          0.6806784082777888
+        ],
+        "world_to_display_3x3": [
+          [
+            0.6293203910498377,
+            0.7771459614569707,
+            0.0
+          ],
+          [
+            -0.7771459614569707,
+            0.6293203910498377,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": 0.8901179185171078,
+        "display_limits_xyxy_m": [
+          -13.246709566403133,
+          -15.767680809846475,
+          90.28575955342305,
+          87.7647883099797
+        ]
+      }
+    },
+    {
+      "case": 100,
+      "method": "BRS",
+      "configuration": "full",
+      "J": 115.47040308121932,
+      "execution_seconds": 95.47040308121932,
+      "extra_stops": 2,
+      "cost_formula_residual": 0.0,
+      "branch": "prefix+II-fan",
+      "record_sha256": "6852b3b1dcb756fd41c73b09804fa2a65e9322d16e0242e37a552d922220c7c1",
+      "input_file": "benchmark/case_100.json",
+      "input_sha256": "bef74ab6a9843a7134322af1800fecb25c754578a72155442b60499202fc96ab",
+      "image": "docs/gallery/brs100/case_100.png",
+      "image_sha256": "26183e528609ef6b791b95ef8ec4cf54d873e134ee460452c27d8809e06e522b",
+      "image_width": 880,
+      "image_height": 880,
+      "path_endpoint_error_m": 2.2331895098042877e-12,
+      "path_endpoint_heading_error_rad": 4.440892098500626e-16,
+      "frame": {
+        "units": "metres",
+        "kind": "rigid planar display transform; no scaling",
+        "original_start": [
+          26.87080397014845,
+          66.18154389722122,
+          1.7453292519943295
+        ],
+        "original_goal": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ],
+        "display_start": [
+          49.70621830669446,
+          51.29647863420253,
+          1.361356816555577
+        ],
+        "display_goal": [
+          0.0,
+          0.0,
+          1.186823891356144
+        ],
+        "world_to_display_3x3": [
+          [
+            0.9271838545667873,
+            0.3746065934159121,
+            0.0
+          ],
+          [
+            -0.3746065934159121,
+            0.9271838545667873,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "frame_angle_rad": 0.3839724354387526,
+        "display_limits_xyxy_m": [
+          -18.81783889091214,
+          -12.980230244313033,
+          62.64385483337428,
+          68.48146347997339
+        ]
+      }
+    }
+  ]
+}
